@@ -54,7 +54,7 @@ grep "16/Jan/2027:02:" access.log | awk '$9 >= 400 {print $1}' | sort | uniq -c 
 
 `203.0.113.66` stands out with 38 errors. Looking at its requests shows a scan: `/admin`, `/.git/config`, `/.env`, `/backup.zip`, `/db.sql` and so on, about one per second.
 
-`192.0.2.99` is a generic internet scanner (`zgrab` user agent, WordPress paths) that never gets a 200, and it never shows up in `auth.log`. It's a red herring.
+`192.0.2.99` is a generic internet scanner (`python-requests` user agent, WordPress paths) that never gets a 200, and it never shows up in `auth.log`. It's a red herring.
 
 ### Step 2: See what the attacker got
 
@@ -137,7 +137,7 @@ backup account - CF26{th3_0rg4n1s3r_w4s_4sl33p}
 
 - **Chasing the busiest IP.** `192.0.2.80` (a search crawler) makes about 1,200 requests. The attacker is around #135 by count. Filter by time and errors, not volume.
 - **Chasing the other scanners.** `192.0.2.99` at 02:41 and the daytime scanners only ever get 404/403 and never log in.
-- **Chasing the other SSH brute force.** `192.0.2.45` tries usernames like `root` and `admin` at 02:33 and fails every time. The real break-in has no failed attempts.
+- **Chasing the other SSH brute force.** `192.0.2.45` tries common usernames like `root`, `admin` and `ftpuser` at 02:33 and fails every time. The real break-in has no failed attempts.
 - **Decoding the wrong base64.** The organiser's own command at 16:41 the day before also uses base64. It decodes to harmless JSON (`{"event": "Cyberfest 2026", "slots": 200, "open": true}`). It's outside the time window and from the organiser's usual IP.
 - **Submitting the whole decoded text.** The flag is only `CF26{...}`, without "backup account - ".
 
