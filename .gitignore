@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+._*
+__MACOSX/
+
+# Raw inputs and build leftovers (regenerate with the challenge's script)
+images/
+decoys/
+png/
+build/
+test/
+*.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
