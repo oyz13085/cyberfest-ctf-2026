@@ -29,6 +29,7 @@ Copy `_template/` to start a new challenge.
 | ID | Category | Difficulty | Title | Author | Status |
 |---|---|---|---|---|---|
 | FOR-01 | Forensics | Easy | [Odd One Out](forensics/odd-one-out/) | Ooi | Testing |
+| FOR-02 | Forensics | Medium | [Plugged In](forensics/plugged-in/) | Ooi | Testing |
 | FOR-03 | Forensics | Medium | [After Hours](forensics/after-hours/) | Ooi | Testing |
 
 The planning sheet (composition, owners, status) is the source of truth for status. Flags are kept here and on CTFd only, never in the sheet.
