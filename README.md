@@ -4,8 +4,6 @@ Challenges, solutions and deploy files for the Cyberfest CTF 2026.
 
 > **Private: committee only.** This repo contains flags and solutions. Do not make it public or share it with participants before the event ends.
 
-Layout adapted from PETIR's [beefest-2026-final](https://github.com/PETIRsec/beefest-2026-final) template, which uses [ctfcli](https://github.com/CTFd/ctfcli) so that each challenge's `challenge.yml` can be synced straight to CTFd.
-
 ## Format and points
 
 | | |
@@ -13,16 +11,6 @@ Layout adapted from PETIR's [beefest-2026-final](https://github.com/PETIRsec/bee
 | Flag format | `CF26{...}` |
 | Scoring | Dynamic: 500 initial, decay 15, minimum 100 (to be confirmed) |
 | Categories | `Web Exploitation`, `Cryptography`, `Forensic`, `OSINT`, `Reverse Engineering`, `Binary Exploitation`, `Misc` |
-
-## Challenges
-
-| ID | Category | Difficulty | Title | Author | Status |
-| --- | --- | --- | --- | --- | --- |
-| FOR-01 | Forensic | Easy | [Odd One Out](Forensic/odd-one-out/) | Ooi | Testing |
-| FOR-02 | Forensic | Medium | [Plugged In](Forensic/plugged-in/) | Ooi | Testing |
-| FOR-03 | Forensic | Medium | [After Hours](Forensic/after-hours/) | Ooi | Testing |
-
-The planning sheet is the source of truth for status and owners. Flags live only in this repo and on CTFd, never in the sheet.
 
 ## Note
 
@@ -69,7 +57,3 @@ The planning sheet is the source of truth for status and owners. Flags live only
 - Don't commit large raw inputs (photo sets, datasets). Commit the script that makes them.
 - Keep player downloads under about 50 MB for the venue Wi-Fi.
 - Before marking a challenge ready, run the shortcut checks in its `README.md` and get someone else to solve it from `dist/` alone.
-
-## Team guide
-
-How to design a challenge (web, crypto, OSINT): see the "How to design a Cyberfest CTF challenge" doc shared in the committee group.
