@@ -15,3 +15,10 @@ test/
 __pycache__/
 *.pyc
 .venv/
+
+# ctfcli and deploy leftovers
+.ctf/
+done.json
+done_install.json
+.env
+data/

@@ -1,0 +1,42 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Odd One Out"
+author: "Ooi"
+attribution: "Ooi"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Forensic
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  Lots of folders. Lots of photos. One impostor.
+
+  Author: Ooi
+
+# Only for challenges with a server (web or nc). Comment out otherwise.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{f1x3d_th3_h34d3r_n0w_l00k_cl0s3r}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "easy"
+
+files:
+  - dist/odd_one_out.zip
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"

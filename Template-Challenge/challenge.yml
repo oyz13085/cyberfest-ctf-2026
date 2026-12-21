@@ -1,0 +1,46 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Challenge Name"
+author: "Your Name"
+attribution: "Your Name"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Web Exploitation
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  Short, fictional story that points players in the right direction.
+
+  Author: Your Name
+
+  <a href="http://{ip_chall}:{port}">http://{ip_chall}:{port}</a>
+
+# Only for challenges with a server (web or nc). Make sure no other challenge uses the same port.
+# Comment out if the challenge has no server.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{replace_me}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "easy"
+
+# Files players download. Remove this section if there are none (e.g. a web-only challenge).
+files:
+  - dist/chall.zip
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"

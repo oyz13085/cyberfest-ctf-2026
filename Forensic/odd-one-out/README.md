@@ -23,6 +23,12 @@
 
 **What it teaches:** file signatures (magic bytes), checking a file's real type instead of trusting its extension, and reading image metadata.
 
+## Hints (released at set times during the CTF)
+
+1. There are too many files to check by hand. Is there a command that tells you what a file really is?
+2. Every file type starts with its own "magic bytes". What should a PNG start with?
+3. Windows "Properties" won't show everything. Try `exiftool` or an online metadata viewer.
+
 ## Solution
 
 ### Step 1: Unzip
@@ -161,7 +167,7 @@ CF26{f1x3d_th3_ + h34d3r_n0w_l00k_cl0s3r}
 Built with `make_odd_one_out.py`:
 
 ```
-python3 make_odd_one_out.py --src png --part1 "CF26{f1x3d_th3_" --part2 "h34d3r_n0w_l00k_cl0s3r}" --seed <your seed>
+cd src && python3 make_odd_one_out.py --src png --part1 "CF26{f1x3d_th3_" --part2 "h34d3r_n0w_l00k_cl0s3r}" --seed <your seed>
 ```
 
 - 150 decoys picked at random from the Oxford-IIIT Pet Dataset, converted to PNG at 500 px, metadata stripped.
@@ -171,3 +177,7 @@ python3 make_odd_one_out.py --src png --part1 "CF26{f1x3d_th3_" --part2 "h34d3r_
 ## Credit
 
 Decoy photos from the Oxford-IIIT Pet Dataset (Parkhi, Vedaldi, Zisserman and Jawahar, 2012), licensed CC BY-SA 4.0.
+
+## Solver
+
+`src/solve.py` solves it from the player files: `cd src && python3 solve.py ../dist/*.zip`

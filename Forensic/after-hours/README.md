@@ -13,6 +13,12 @@
 
 **Files given:** `after_hours.zip` with `access.log` (about 15,500 lines, the website's request log) and `auth.log` (about 730 lines, the server's login and admin log). The logs run from 07:00 on 15 Jan to 09:30 on 16 Jan 2027. All names, domains and IPs are fictional (`register.cyberfest.test`, documentation IP ranges).
 
+## Hints (released at set times during the CTF)
+
+1. Start with the time window. Who was busy on the website between 2 and 3 AM?
+2. The attacker didn't guess the password. Where could they have found it?
+3. Some of what the attacker typed isn't plain text.
+
 ## What happened
 
 | Time (16 Jan) | Log | Attacker's action |
@@ -154,9 +160,13 @@ backup account - CF26{th3_0rg4n1s3r_w4s_4sl33p}
 ## Build notes
 
 ```
-python3 make_after_hours.py --flag "CF26{th3_0rg4n1s3r_w4s_4sl33p}" --seed 1
+cd src && python3 make_after_hours.py --flag "CF26{th3_0rg4n1s3r_w4s_4sl33p}" --seed 1
 ```
 
 - Output: `build/access.log`, `build/auth.log` and `build/after_hours.zip`, plus an answer key printed to the terminal.
 - `--prefix` changes the text before the flag (default `backup account - `), `--date` changes the night, `--visits` changes the amount of normal traffic.
 - Standard library only, no installs needed.
+
+## Solver
+
+`src/solve.py` solves it from the player files: `cd src && python3 solve.py ../dist/*.zip`

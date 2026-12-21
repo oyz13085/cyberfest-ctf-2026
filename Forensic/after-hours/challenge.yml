@@ -1,0 +1,42 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "After Hours"
+author: "Ooi"
+attribution: "Ooi"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Forensic
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  Someone broke into the Cyberfest registration server last night, between 2 and 3 AM. Our organiser was asleep. Find out how they got in and what they did.
+
+  Author: Ooi
+
+# Only for challenges with a server (web or nc). Comment out otherwise.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{th3_0rg4n1s3r_w4s_4sl33p}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "medium"
+
+files:
+  - dist/after_hours.zip
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"

@@ -13,6 +13,12 @@
 
 **File given:** `plugged_in.zip` with `capture.pcap`, a Linux usbmon USB capture (618 packets).
 
+## Hints (released at set times during the CTF)
+
+1. Two USB devices are talking in this capture. Which one is the keyboard?
+2. Every key press is just a number. Someone must have written down which number is which key... (search: USB HID usage table)
+3. Did they make any typos? Keyboards have a key for fixing those.
+
 ## What was typed
 
 ```
@@ -131,9 +137,13 @@ Online "USB keyboard pcap decoder" tools and well-known CTF scripts also work, a
 ## Build notes
 
 ```
-python3 make_plugged_in.py --seed 1
+cd src && python3 make_plugged_in.py --seed 1
 ```
 
 - Writes `build/capture.pcap` (link type 220, Linux usbmon) and `build/plugged_in.zip`, and prints the expected on-screen text.
 - To change what's typed, put a script in a text file and pass `--script file.txt`. `[ENTER]`, `[BACKSPACE]`, `[TAB]` and `[GUI]` are special keys. The default script is the one above.
 - Standard library only.
+
+## Solver
+
+`src/solve.py` solves it from the player files: `cd src && python3 solve.py ../dist/*.zip`
