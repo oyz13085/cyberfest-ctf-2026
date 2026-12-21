@@ -1,0 +1,54 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "I Love Paris"
+author: "cha"
+attribution: "cha"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: OSINT
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  I saw a reel where someone posted a photo of a telecom tower with the caption "I love Paris". So I recreated it when I saw one.
+
+  Obviously, I'm not in Paris. I'm somewhere in southern Malaysia, and my Eiffel Tower is owned by Celcom. The lighting was poor and the colors didn't come out true: the water tank beside it has dark bands that are actually blue, and its body is white.
+
+  Narrow down to the state, then the housing estate/neighbourhood, locate the tower, then work out which street I was standing on when I took this photo.
+
+  Flag format: `CF26{jalan_streetname_number}`, all lowercase, words separated by underscores. For example, a road called Jalan Enam 7 would be `CF26{jalan_enam_7}`. Street name is one word only.
+
+  Author: cha
+
+# Only for challenges with a server (web or nc). Comment out otherwise.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{jalan_sawi_7}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "medium"
+
+files:
+  - dist/effiel.jpg
+
+hints:
+  - "The first word on tank is TAMAN if it's not obvious."
+  - "The water tank design suggests it's operated by Ranhill SAJ."
+  - "If you look closely, there's a SRI partially blocked behind the tower, after TAMAN."
+  - "The neighbourhood is in Kota Tinggi."
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"
