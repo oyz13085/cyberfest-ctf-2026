@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set site = "directory" %}
+{% block title %}Page not found{% endblock %}
+{% block body %}
+<main id="main" class="page">
+  <section class="intro">
+    <h1>There is nothing at this address</h1>
+    <p>Check the spelling, or go back to the directory and search on one of the sites.</p>
+    <a class="start" href="{{ url_for('directory') }}">Open the site directory</a>
+  </section>
+</main>
+{% endblock %}

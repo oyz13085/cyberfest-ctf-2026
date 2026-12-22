@@ -1,0 +1,59 @@
+{% macro avatar(user, size="m") %}
+{% set a = user.avatar %}
+<svg class="avatar avatar-{{ size }}" viewBox="0 0 64 64" role="img" aria-label="Profile picture of {{ user.username }}">
+  <rect width="64" height="64" fill="{{ a.bg }}"/>
+  {% if a.kind == "ghost" %}
+  <path d="M14 56V30a14 14 0 0 1 28 0v26l-5-5-4.500 5-4.500-5-4.500 5-4.500-5z" fill="#f4f7fb"/>
+  <circle cx="23" cy="30" r="2.500" fill="{{ a.bg }}"/><circle cx="33" cy="30" r="2.500" fill="{{ a.bg }}"/>
+  <path d="M42 36h8v-4" stroke="#f4f7fb" stroke-width="3" fill="none"/>
+  <circle cx="50" cy="42" r="11" fill="{{ a.fg }}" opacity=".25"/><rect x="46" y="36" width="8" height="12" rx="2" fill="{{ a.fg }}"/>
+  {% elif a.kind == "beam" %}
+  <path d="M32 20 64 6v28z" fill="{{ a.fg }}" opacity=".55"/><path d="M32 20 0 6v28z" fill="{{ a.fg }}" opacity=".25"/>
+  <path d="M26 26h12l4 34H22z" fill="#f4f7fb"/><rect x="26" y="14" width="12" height="12" rx="2" fill="{{ a.fg }}"/>
+  {% elif a.kind == "lamp" %}
+  <circle cx="32" cy="35" r="23" fill="{{ a.fg }}" opacity=".2"/>
+  <path d="M24 20a8 8 0 0 1 16 0" stroke="#f4f7fb" stroke-width="3" fill="none"/>
+  <rect x="21" y="20" width="22" height="5" rx="1" fill="#f4f7fb"/><rect x="24" y="25" width="16" height="20" fill="{{ a.fg }}"/>
+  <rect x="21" y="45" width="22" height="6" rx="1" fill="#f4f7fb"/>
+  {% elif a.kind == "lighthouse" %}
+  <path d="M0 52q8-5 16 0t16 0 16 0 16 0v12H0z" fill="#5b8fb0"/><path d="M26 24h12l3 28H23z" fill="#f4f7fb"/>
+  <path d="m25.200 32 13.600 0 .9 8-15.400 0z" fill="#c0392b"/><path d="m24 14 8-6 8 6z" fill="#c0392b"/>
+  <rect x="26" y="14" width="12" height="10" fill="{{ a.fg }}"/><path d="m38 19 26-9v18z" fill="{{ a.fg }}" opacity=".4"/>
+  {% elif a.kind == "megaphone" %}
+  <path d="M14 27v11h9l21 11V16L23 27z" fill="{{ a.fg }}"/><path d="M19 38h7l3 13h-7z" fill="{{ a.fg }}"/><path d="M49 26q6 6 0 13" stroke="{{ a.fg }}" stroke-width="3" fill="none"/>
+  {% elif a.kind == "chip" %}
+  <path d="M24 12v40M32 12v40M40 12v40M12 24h40M12 32h40M12 40h40" stroke="{{ a.fg }}" stroke-width="3"/><rect x="18" y="18" width="28" height="28" rx="3" fill="{{ a.fg }}"/><circle cx="25" cy="25" r="2.500" fill="{{ a.bg }}"/>
+  {% elif a.kind == "bus" %}
+  <rect x="12" y="14" width="40" height="34" rx="5" fill="{{ a.fg }}"/><path d="M16 19h32v9H16zM16 32h32v8H16z" fill="{{ a.bg }}"/><circle cx="22" cy="49" r="5" fill="#f4f7fb"/><circle cx="42" cy="49" r="5" fill="#f4f7fb"/>
+  {% elif a.kind == "clock" %}
+  <circle cx="32" cy="33" r="20" fill="{{ a.fg }}"/><path d="M32 20v13l9 6" stroke="{{ a.bg }}" stroke-width="4" fill="none"/>
+  {% elif a.kind == "cat" %}
+  <path d="M14 14l11 8h14l11-8v24a18 15 0 0 1-36 0z" fill="{{ a.fg }}"/><circle cx="25" cy="34" r="3" fill="{{ a.bg }}"/><circle cx="39" cy="34" r="3" fill="{{ a.bg }}"/><path d="M29 41h6l-3 4z" fill="{{ a.bg }}"/>
+  {% elif a.kind == "prompt" %}
+  <path d="M15 20l13 12-13 12M33 45h17" stroke="{{ a.fg }}" stroke-width="5" fill="none"/>
+  {% elif a.kind == "pixelghost" %}
+  <path d="M20 14h24v6h6v32h-6v-6h-6v6H26v-6h-6v6h-6V20h6z" fill="{{ a.fg }}"/><path d="M24 26h6v8h-6zM36 26h6v8h-6z" fill="{{ a.bg }}"/>
+  {% elif a.kind == "owl" %}
+  <path d="M14 14q18 9 36 0v22a18 18 0 0 1-36 0z" fill="{{ a.fg }}"/><circle cx="25" cy="30" r="7" fill="#f4f7fb"/><circle cx="39" cy="30" r="7" fill="#f4f7fb"/><circle cx="25" cy="30" r="3" fill="{{ a.bg }}"/><circle cx="39" cy="30" r="3" fill="{{ a.bg }}"/><path d="M29 37h6l-3 6z" fill="{{ a.bg }}"/>
+  {% elif a.kind == "boat" %}
+  <path d="M31 10v28H13zM35 16l15 22H35z" fill="{{ a.fg }}"/><path d="M10 42h44l-7 11H17z" fill="#f2a65a"/>
+  {% elif a.kind == "book" %}
+  <path d="M10 17q12-4 21 2v32q-9-6-21-2zM54 17q-12-4-21 2v32q9-6 21-2z" fill="{{ a.fg }}"/>
+  {% elif a.kind == "graph" %}
+  <path d="M12 46l11-14 9 7 9-20 11 12" stroke="{{ a.fg }}" stroke-width="5" fill="none"/><path d="M10 53h44" stroke="{{ a.fg }}" stroke-width="2"/>
+  {% endif %}
+</svg>
+{% endmacro %}
+
+{% macro search_box(action, label) %}
+<form class="search" action="{{ action }}" method="get" role="search">
+  <input type="search" name="q" value="{{ query or '' }}" placeholder="{{ label }}" aria-label="{{ label }}" maxlength="100" required>
+  <button type="submit">Search</button>
+</form>
+{% endmacro %}
+
+{% macro footer() %}
+<footer class="site-footer">
+  <p>Everyone and everything on this site is fictional. Made for Cyberfest 2026. <a href="{{ url_for('directory') }}">Site directory</a></p>
+</footer>
+{% endmacro %}

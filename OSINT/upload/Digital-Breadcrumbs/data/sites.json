@@ -1,0 +1,6 @@
+[
+  {"key": "chirper", "name": "Chirper", "description": "Short posts from people you know and people you don't."},
+  {"key": "github", "name": "GitHub", "description": "Code hosting with full version history."},
+  {"key": "devtalk", "name": "DevTalk", "description": "A discussion forum for developers and tinkerers."},
+  {"key": "bytejournal", "name": "ByteJournal", "description": "Personal blogs and long-form writing."}
+]

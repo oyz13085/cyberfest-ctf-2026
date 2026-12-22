@@ -1,0 +1,21 @@
+{% from "macros.html" import avatar %}
+{% macro repo_row(repo) %}
+<li class="repo-row">
+  <h3><a href="{{ url_for('github.repo', owner=repo.owner, name=repo.name) }}">{{ repo.owner }}/<strong>{{ repo.name }}</strong></a> <span class="pill">Public</span></h3>
+  <p>{{ repo.description }}</p>
+  <p class="meta">{% for topic in repo.topics %}<span class="topic">{{ topic }}</span>{% endfor %}<span>{{ repo.stars }} stars</span><span>Updated {{ repo.head.date|day }}</span></p>
+</li>
+{% endmacro %}
+{% macro user_row(user) %}
+<li class="user-row">{{ avatar(user) }}<div><h3><a href="{{ url_for('github.profile', owner=user.username) }}">{{ user.name }}</a> <span>{{ user.username }}</span></h3><p>{{ user.bio }}</p></div></li>
+{% endmacro %}
+{% macro crumbs(repo, ref, path) %}
+<nav class="crumbs" aria-label="File path"><a href="{{ url_for('github.tree', owner=repo.owner, name=repo.name, ref=ref) }}">{{ repo.name }}</a>
+{%- set parts = path.split("/") if path else [] %}
+{%- for part in parts %} / {% if loop.last %}<strong>{{ part }}</strong>{% else %}<a href="{{ url_for('github.tree', owner=repo.owner, name=repo.name, ref=ref, path=parts[:loop.index]|join('/')) }}">{{ part }}</a>{% endif %}{% endfor %}</nav>
+{% endmacro %}
+{% macro old_version(repo, commit, ref) %}
+{% if ref != "main" and commit is not sameas repo.head %}
+<p class="notice">You are viewing an older version, from {{ commit.date|day }}. <a href="{{ url_for('github.repo', owner=repo.owner, name=repo.name) }}">See the latest version</a></p>
+{% endif %}
+{% endmacro %}

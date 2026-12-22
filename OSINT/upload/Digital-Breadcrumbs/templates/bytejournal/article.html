@@ -1,0 +1,26 @@
+{% extends "bytejournal/layout.html" %}
+{% from "bytejournal/macros.html" import masthead %}
+{% block title %}{{ article.title }}, {{ blog.title }}{% endblock %}
+{% block content %}
+{{ masthead(blog) }}
+<article class="prose">
+  <h1>{{ article.title }}</h1>
+  <p class="by"><time datetime="{{ article.date }}">{{ article.date|day }}</time></p>
+  {% for p in article.body %}<p>{{ p }}</p>{% endfor %}
+  {% if sealed %}
+  {% if flag %}
+  <p class="label" id="label" role="status">{{ flag }}</p>
+  {% for p in article.closing %}<p>{{ p }}</p>{% endfor %}
+  {% else %}
+  <p>The label is for people who came the long way round. You will have met me on the forum, where I asked about the badge clocks. Tell me the name I used there and I will turn it over.</p>
+  <form class="names" method="post" action="#label" id="label">
+    {% if wrong %}<p class="wrong" role="alert">That is not the name I used. Copy the username exactly as the forum shows it.</p>{% endif %}
+    <label for="forum_name">My username on the forum</label>
+    <input id="forum_name" name="forum_name" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" value="{{ request.form.get('forum_name', '') }}" required>
+    <button type="submit">Turn over the label</button>
+  </form>
+  {% endif %}
+  {% endif %}
+  <p class="tags">Filed under {{ article.tags|join(", ") }}</p>
+</article>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "devtalk/layout.html" %}
+{% from "macros.html" import avatar %}
+{% from "devtalk/macros.html" import member %}
+{% block title %}Members on DevTalk{% endblock %}
+{% block content %}
+<h1>Members</h1>
+<table class="grid members"><thead><tr><th scope="col">Member</th><th scope="col">Rank</th><th scope="col">Joined</th><th scope="col">Posts</th></tr></thead><tbody>
+{% for u in users %}<tr><td><span class="with-avatar">{{ avatar(u, "s") }} {{ member(u) }}</span></td><td>{{ u.title }}</td><td>{{ u.joined|day }}</td><td>{{ u.post_count }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

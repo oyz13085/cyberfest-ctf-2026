@@ -1,0 +1,8 @@
+{% extends "github/layout.html" %}
+{% from "github/macros.html" import repo_row %}
+{% block title %}GitHub (training copy){% endblock %}
+{% block content %}
+<h1>Explore repositories</h1>
+<p class="lead">This is an offline copy made for Cyberfest. It is not connected to the real github.com.</p>
+<ul class="rows">{% for r in repos %}{{ repo_row(r) }}{% endfor %}</ul>
+{% endblock %}

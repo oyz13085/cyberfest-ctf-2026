@@ -1,0 +1,9 @@
+{% extends "devtalk/layout.html" %}
+{% from "devtalk/macros.html" import thread_table, member %}
+{% block title %}Search DevTalk{% endblock %}
+{% block content %}
+<h1>{% if query %}Results for “{{ query }}”{% else %}Search DevTalk{% endif %}</h1>
+{% if query and not threads and not users %}<p>No threads or members match. Try fewer words, or <a href="{{ url_for('devtalk.home') }}">browse all threads</a>.</p>{% endif %}
+{% if threads %}{% if not exact %}<p>No thread has all of those words. These match some of them.</p>{% endif %}{{ thread_table(threads) }}{% endif %}
+{% if users %}<h2>Members</h2><ul>{% for u in users %}<li>{{ member(u) }}: {{ u.about }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

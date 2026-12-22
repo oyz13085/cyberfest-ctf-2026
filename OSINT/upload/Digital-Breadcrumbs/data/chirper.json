@@ -1,0 +1,74 @@
+{
+  "users": [
+    {
+      "username": "byte_ghost",
+      "name": "Byte Ghost",
+      "bio": "Volunteer on the Cyberfest network desk, 2022 to 2025. I fix small things and write down how. Leave a light on.",
+      "location": "Wherever the uptime is",
+      "joined": "2021-06-02",
+      "following": 84,
+      "followers": 213,
+      "avatar": {"kind": "ghost", "bg": "#23395b", "fg": "#ffd23f"}
+    },
+    {
+      "username": "cyberfest_crew",
+      "name": "Cyberfest Crew",
+      "bio": "News from the volunteers who run Cyberfest. Not monitored at weekends.",
+      "location": "Main hall, second door",
+      "joined": "2020-01-15",
+      "following": 41,
+      "followers": 1904,
+      "avatar": {"kind": "megaphone", "bg": "#c2410c", "fg": "#ffe9c7"}
+    },
+    {
+      "username": "mira_solders",
+      "name": "Mira Solders",
+      "bio": "Badge maker. Burnt fingertips, steady hands.",
+      "location": "Workbench 4",
+      "joined": "2022-02-20",
+      "following": 156,
+      "followers": 398,
+      "avatar": {"kind": "chip", "bg": "#0f5f58", "fg": "#b9f0d0"}
+    },
+    {
+      "username": "nightbus_nina",
+      "name": "Nina on the Night Bus",
+      "bio": "Backend by day. Reviews of vending machines by night.",
+      "location": "Top deck, front seat",
+      "joined": "2023-09-11",
+      "following": 302,
+      "followers": 127,
+      "avatar": {"kind": "bus", "bg": "#3b2a7a", "fg": "#ffb84d"}
+    }
+  ],
+  "posts": [
+    {"id": 1041, "user": "byte_ghost", "at": "2025-11-30T23:48", "pinned": true, "replies": 14, "likes": 61,
+     "text": "Some things are never truly deleted. If you want to know what happened, follow the traces I left behind."},
+    {"id": 1040, "user": "byte_ghost", "at": "2025-11-29T20:10", "replies": 3, "likes": 31,
+     "text": "If you inherit the network desk, start with my code. All my volunteer scripts are in a public repository called %REPO%."},
+    {"id": 1038, "user": "cyberfest_crew", "at": "2025-11-24T10:05", "replies": 9, "likes": 47,
+     "text": "The network desk is looking for a new lead. If you know where our last one went, tell them we still have their mug."},
+    {"id": 1033, "user": "byte_ghost", "at": "2025-11-10T18:22", "replies": 6, "likes": 38,
+     "text": "Handed my keys back today. Kept the lanyard."},
+    {"id": 1029, "user": "nightbus_nina", "at": "2025-11-02T00:41", "replies": 3, "likes": 22,
+     "text": "Station vending machine, platform 2. Took my coins, gave me someone else's crisps. Seven out of ten."},
+    {"id": 1022, "user": "byte_ghost", "at": "2025-10-18T07:15", "replies": 2, "likes": 19,
+     "text": "Day two. Slept four hours. The switch in the east corridor slept none."},
+    {"id": 1019, "user": "cyberfest_crew", "at": "2025-10-17T08:00", "replies": 21, "likes": 180,
+     "text": "Doors are open. Badges at the front desk, coffee behind it, network help to the left of the coffee."},
+    {"id": 1011, "user": "mira_solders", "at": "2025-10-03T16:30", "replies": 5, "likes": 54,
+     "text": "This year's badges have a real clock chip. Nobody will ever know how much arguing that took."},
+    {"id": 1004, "user": "byte_ghost", "at": "2025-09-12T21:03", "replies": 4, "likes": 27,
+     "text": "Tomato soup is a perfectly good dinner if you call it an incident response."},
+    {"id": 995, "user": "byte_ghost", "at": "2025-08-23T22:17", "replies": 7, "likes": 44,
+     "text": "I finally moved my old experiments to a code hosting site that keeps every version of my work. No more final_v2_really_final.zip."},
+    {"id": 981, "user": "nightbus_nina", "at": "2025-07-19T23:58", "replies": 1, "likes": 16,
+     "text": "Deployed on a Friday. It was fine. I have learned nothing."},
+    {"id": 970, "user": "byte_ghost", "at": "2025-06-14T12:26", "replies": 8, "likes": 40,
+     "text": "Marmalade's fan now sounds like a small aircraft. She is eleven years old and mostly orange stickers. She is not being replaced."},
+    {"id": 954, "user": "mira_solders", "at": "2025-04-27T14:12", "replies": 2, "likes": 33,
+     "text": "Reminder that the hot end is the other end."},
+    {"id": 948, "user": "byte_ghost", "at": "2025-04-05T17:50", "replies": 1, "likes": 12,
+     "text": "It has rained for nine days. The balcony is now a networking problem."}
+  ]
+}

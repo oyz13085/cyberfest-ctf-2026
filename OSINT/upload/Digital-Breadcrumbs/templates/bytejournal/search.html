@@ -1,0 +1,9 @@
+{% extends "bytejournal/layout.html" %}
+{% from "bytejournal/macros.html" import entry, writer %}
+{% block title %}Search ByteJournal{% endblock %}
+{% block content %}
+<h1>{% if query %}Results for “{{ query }}”{% else %}Search ByteJournal{% endif %}</h1>
+{% if query and not articles and not blogs %}<p>No articles or writers match. Try fewer words, or <a href="{{ url_for('bytejournal.home') }}">browse all writers</a>.</p>{% endif %}
+{% if articles %}<h2>Articles</h2>{% if not exact %}<p>No article has all of those words. These match some of them.</p>{% endif %}<ul class="entries">{% for a in articles %}{{ entry(a) }}{% endfor %}</ul>{% endif %}
+{% if blogs %}<h2>Writers</h2><ul class="writers">{% for b in blogs %}{{ writer(b) }}{% endfor %}</ul>{% endif %}
+{% endblock %}

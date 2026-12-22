@@ -1,0 +1,12 @@
+{% extends "github/layout.html" %}
+{% from "github/macros.html" import crumbs, old_version %}
+{% block title %}{{ path }} in {{ repo.owner }}/{{ repo.name }}{% endblock %}
+{% block content %}
+{{ old_version(repo, commit, ref) }}
+<div class="toolbar">{{ crumbs(repo, ref, path) }}<a class="button" href="{{ url_for('github.commits', owner=repo.owner, name=repo.name, path=path) }}">History</a></div>
+<div class="box">
+  <div class="box-head"><strong>{{ repo.owner }}</strong> <a href="{{ url_for('github.commit', owner=repo.owner, name=repo.name, ref=last.short) }}">{{ last.message }}</a> <time>{{ last.date|day }}</time></div>
+  {% if rendered %}<div class="markdown">{{ rendered }}</div>
+  {% else %}<div class="code"><table><tbody>{% for line in lines %}<tr><td class="num">{{ loop.index }}</td><td class="line">{{ line }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+</div>
+{% endblock %}

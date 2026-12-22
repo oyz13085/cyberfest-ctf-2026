@@ -1,0 +1,16 @@
+{% extends "devtalk/layout.html" %}
+{% from "macros.html" import avatar %}
+{% from "devtalk/macros.html" import member %}
+{% block title %}{{ thread.title }} on DevTalk{% endblock %}
+{% block content %}
+<p class="path"><a href="{{ url_for('devtalk.home') }}">DevTalk</a> &raquo; <a href="{{ url_for('devtalk.home', category=thread.category.key) }}">{{ thread.category.name }}</a></p>
+<h1>{{ thread.title }}</h1>
+{% for post in thread.posts %}
+<article class="reply" id="post-{{ post.number }}">
+  <div class="author">{{ avatar(post.author) }}<div><strong>{{ member(post.author) }}</strong><br><small>{{ post.author.title }}{% if post.author is sameas thread.starter %}<br>Started this thread{% endif %}</small></div></div>
+  <div class="message"><p class="stamp"><time datetime="{{ post.at }}">{{ post.at|moment }}</time><a href="#post-{{ post.number }}">#{{ post.number }}</a></p>
+  {% for p in post.body %}<p>{{ p }}</p>{% endfor %}
+  <p class="signature">{{ post.author.signature }}</p></div>
+</article>
+{% endfor %}
+{% endblock %}

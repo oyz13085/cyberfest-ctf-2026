@@ -1,0 +1,15 @@
+{% extends "devtalk/layout.html" %}
+{% from "macros.html" import avatar %}
+{% from "devtalk/macros.html" import thread_table %}
+{% block title %}{{ user.username }} on DevTalk{% endblock %}
+{% block content %}
+<h1>{{ user.username }}</h1>
+<div class="card">{{ avatar(user, "l") }}<dl>
+  <dt>About</dt><dd>{{ user.about }}</dd><dt>Location</dt><dd>{{ user.location }}</dd><dt>Joined</dt><dd>{{ user.joined|day }}</dd><dt>Posts</dt><dd>{{ user.post_count }}</dd><dt>Signature</dt><dd>{{ user.signature }}</dd>
+</dl></div>
+{% if started %}<h2>Threads started</h2>{{ thread_table(started) }}{% endif %}
+<h2>Recent posts</h2>
+{% for thread, post in activity %}
+<div class="activity"><p><a href="{{ url_for('devtalk.thread', thread_id=thread.id) }}#post-{{ post.number }}">{{ thread.title }}</a> <small>{{ post.at|moment }}</small></p>{% for p in post.body %}<p>{{ p }}</p>{% endfor %}</div>
+{% endfor %}
+{% endblock %}

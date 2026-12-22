@@ -1,0 +1,12 @@
+{% from "macros.html" import avatar %}
+{% macro post_card(post, on_profile=false) %}
+<article class="post">
+  <a href="{{ url_for('chirper.profile', username=post.author.username) }}" tabindex="-1" aria-hidden="true">{{ avatar(post.author) }}</a>
+  <div class="post-main">
+    {% if post.pinned and on_profile %}<p class="pinned">Pinned post</p>{% endif %}
+    <p class="post-head"><a href="{{ url_for('chirper.profile', username=post.author.username) }}"><strong>{{ post.author.name }}</strong> <span>@{{ post.author.username }}</span></a> <time datetime="{{ post.at }}">{{ post.at|moment }}</time></p>
+    <p class="post-text">{{ post.text }}</p>
+    <p class="post-stats"><span>{{ post.replies }} replies</span><span>{{ post.likes }} likes</span></p>
+  </div>
+</article>
+{% endmacro %}

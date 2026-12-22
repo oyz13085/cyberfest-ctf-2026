@@ -1,0 +1,15 @@
+# Reads its values from the .env file in this folder.
+services:
+  digital-breadcrumbs:
+    build: .
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      CTF_FLAG: "${CTF_FLAG:?Set CTF_FLAG in .env}"
+      GITHUB_MODE: "${GITHUB_MODE:-local}"
+      GITHUB_EXTERNAL_REPO: "${GITHUB_EXTERNAL_REPO:-cyberfest-archive}"
+      REQUIRE_TRAIL_CHECK: "${REQUIRE_TRAIL_CHECK:-true}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+      PORT: "8000"
+    read_only: true
+    restart: unless-stopped

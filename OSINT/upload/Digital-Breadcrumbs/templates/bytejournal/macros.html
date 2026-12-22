@@ -1,0 +1,13 @@
+{% from "macros.html" import avatar %}
+{% macro entry(article, show_blog=true) %}
+<li class="entry"><time datetime="{{ article.date }}">{{ article.date|day }}</time>
+<div><h3><a href="{{ url_for('bytejournal.article', username=article.blog.username, slug=article.slug) }}">{{ article.title }}</a></h3>
+<p>{{ article.summary }}</p>{% if show_blog %}<p class="by">In <a href="{{ url_for('bytejournal.blog', username=article.blog.username) }}">{{ article.blog.title }}</a></p>{% endif %}</div></li>
+{% endmacro %}
+{% macro writer(blog) %}
+<li class="writer">{{ avatar(blog) }}<div><h3><a href="{{ url_for('bytejournal.blog', username=blog.username) }}">{{ blog.title }}</a></h3><p>{{ blog.tagline }}</p><p class="by">@{{ blog.username }}</p></div></li>
+{% endmacro %}
+{% macro masthead(blog) %}
+<div class="masthead">{{ avatar(blog, "l") }}<div><p class="blog-title"><a href="{{ url_for('bytejournal.blog', username=blog.username) }}">{{ blog.title }}</a></p><p>{{ blog.tagline }}</p>
+<p class="by">@{{ blog.username }} <a href="{{ url_for('bytejournal.about', username=blog.username) }}">About the author</a></p></div></div>
+{% endmacro %}

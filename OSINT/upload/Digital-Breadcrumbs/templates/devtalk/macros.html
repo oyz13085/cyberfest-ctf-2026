@@ -1,0 +1,10 @@
+{% macro member(user) %}<a href="{{ url_for('devtalk.member', username=user.username) }}">{{ user.username }}</a>{% endmacro %}
+{% macro thread_table(threads) %}
+<table class="grid threads">
+  <thead><tr><th scope="col">Thread</th><th scope="col">Category</th><th scope="col">Replies</th><th scope="col">Views</th><th scope="col">Last post</th></tr></thead>
+  <tbody>{% for t in threads %}
+  <tr><td><a class="title" href="{{ url_for('devtalk.thread', thread_id=t.id) }}">{{ t.title }}</a><br><small>Started by {{ member(t.starter) }}, {{ t.posts[0].at|day }}</small></td>
+  <td>{{ t.category.name }}</td><td>{{ t.posts|length - 1 }}</td><td>{{ t.views }}</td><td><small>{{ t.last.at|moment }}<br>by {{ member(t.last.author) }}</small></td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endmacro %}

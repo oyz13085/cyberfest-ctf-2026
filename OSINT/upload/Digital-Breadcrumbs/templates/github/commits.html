@@ -1,0 +1,13 @@
+{% extends "github/layout.html" %}
+{% block title %}Commits in {{ repo.owner }}/{{ repo.name }}{% endblock %}
+{% block content %}
+<h1>{% if path %}History of {{ path }}{% else %}Commits{% endif %}</h1>
+<ol class="rows commits">
+{% for c in commits %}
+  <li><div><h3><a href="{{ url_for('github.commit', owner=repo.owner, name=repo.name, ref=c.short) }}">{{ c.message }}</a></h3>
+  {% if c.body %}<p>{{ c.body }}</p>{% endif %}
+  <p class="meta">{{ repo.owner }} committed on {{ c.date|day }}</p></div>
+  <p class="commit-links"><a class="sha" href="{{ url_for('github.commit', owner=repo.owner, name=repo.name, ref=c.short) }}" title="See what changed">{{ c.short }}</a> <a href="{{ url_for('github.tree', owner=repo.owner, name=repo.name, ref=c.short) }}">Browse files</a></p></li>
+{% endfor %}
+</ol>
+{% endblock %}

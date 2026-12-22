@@ -1,0 +1,8 @@
+{% extends "bytejournal/layout.html" %}
+{% from "bytejournal/macros.html" import entry, writer %}
+{% block title %}ByteJournal{% endblock %}
+{% block content %}
+<h1>Writing that takes its time</h1>
+<h2>Writers</h2><ul class="writers">{% for b in blogs|sort(attribute="title") %}{{ writer(b) }}{% endfor %}</ul>
+<h2>Recent articles</h2><ul class="entries">{% for a in articles if not a.sealed %}{{ entry(a) }}{% endfor %}</ul>
+{% endblock %}

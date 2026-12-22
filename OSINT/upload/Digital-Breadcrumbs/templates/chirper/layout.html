@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import avatar, search_box, footer %}
+{% set site = "chirper" %}
+{% block body %}
+<header class="top"><div class="bar">
+  <a class="logo" href="{{ url_for('chirper.home') }}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 18c0-7 5-12 12-12 5 0 8 3 9 6l5 2-5 2c-1 7-6 11-12 11-6 0-9-4-9-9z" fill="currentColor"/><circle cx="20" cy="12" r="1.800" fill="#ffd23f"/></svg>Chirper</a>
+  {{ search_box(url_for('chirper.search_page'), "Search people and posts") }}
+</div></header>
+<div class="columns">
+  <main id="main" class="feed">{% block content %}{% endblock %}</main>
+  <aside class="side">
+    <h2>People on Chirper</h2>
+    <ul>{% for person in people %}
+      <li><a href="{{ url_for('chirper.profile', username=person.username) }}">{{ avatar(person, "s") }}<span><strong>{{ person.name }}</strong><br>@{{ person.username }}</span></a></li>
+    {% endfor %}</ul>
+  </aside>
+</div>
+{{ footer() }}
+{% endblock %}

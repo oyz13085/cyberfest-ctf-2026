@@ -1,0 +1,9 @@
+{% extends "devtalk/layout.html" %}
+{% from "devtalk/macros.html" import thread_table %}
+{% block title %}{{ current.name ~ " on " if current }}DevTalk{% endblock %}
+{% block content %}
+<h1>{{ current.name if current else "All threads" }}</h1>
+{% if current %}<p>{{ current.description }}</p>{% endif %}
+<p class="categories"><a href="{{ url_for('devtalk.home') }}"{% if not current %} aria-current="page"{% endif %}>All</a>{% for c in categories %}<a href="{{ url_for('devtalk.home', category=c.key) }}"{% if current is sameas c %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}</p>
+{{ thread_table(threads) }}
+{% endblock %}
