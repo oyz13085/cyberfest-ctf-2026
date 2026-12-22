@@ -1,0 +1,56 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Enigma II: The Lazy Operator"
+author: "Hanqi, Hairil and Jonny"
+attribution: "Hanqi, Hairil and Jonny"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Cryptography
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  The second message is signed **Operator 7**, the club's busiest radio operator and, judging by the coffee stains, not its most careful one.
+
+  It was sent on **28 December**. You have the codebook page for that day, but one setting is missing. The club had just brought in a stricter rule: the rotors' start position was no longer printed. Instead, the operator had to pick three random letters for every message, called the **message key**.
+
+  Without the message key, the message is just noise. But tucked under the machine is a small notebook marked *"Operator 7 - private"*. It seems Operator 7 had a system.
+
+  **Your mission:** work out the message key for 28 December, and read the message.
+
+  **Flag format:** X is a space. Put the words of the secret phrase in `CF26{}`, joined with underscores.
+
+  Author: Hanqi, Hairil and Jonny
+
+# Only for challenges with a server (web or nc). Comment out otherwise.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{LAZY_KEYS_SINK_SHIPS}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "medium"
+
+files:
+  - dist/codebook_page.txt
+  - dist/intercept.txt
+  - dist/operator_notebook.txt
+
+hints:
+  - "Find each message key from the notebook on the **keyboard drawing** (it isn't laid out like yours). What do the three letters have in common, and where does the next day's key move to?"
+  - "**Another way in:** the notebook shows how Operator 7 starts every report. There are only 26 x 26 x 26 = 17,576 possible message keys, so a short Python script can try them all and keep the one that gives that opening."
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"

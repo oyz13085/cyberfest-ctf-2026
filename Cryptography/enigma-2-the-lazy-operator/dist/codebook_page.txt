@@ -1,0 +1,12 @@
++---------------------------------------------------------------------------+
+|  CYBERFEST SIGNALS CLUB  -  ENIGMA I  -  KEY SHEET  -  DECEMBER           |
+|  Reflector (Umkehrwalze): B                                               |
++------+-------------+--------------+-------------------------------+-------+
+| Day  | Rotor order | Ring setting | Plugboard                     | Start |
+|      | (L   M   R) | (L  M  R)    | Steckerverbindungen           |       |
++------+-------------+--------------+-------------------------------+-------+
+|  28  | I   V   III | 14 03 22     | AR BY CF DJ EN GT HQ IL KS MW |  ***  |
++------+-------------+--------------+-------------------------------+-------+
+ *** NEW RULE FROM 22 DECEMBER: start positions are no longer printed here.
+     The operator picks one at random for every message (the "message key").
+ Ring settings are written as numbers: 01 = A, 02 = B ... 26 = Z

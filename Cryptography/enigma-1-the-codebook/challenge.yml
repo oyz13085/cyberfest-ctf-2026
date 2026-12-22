@@ -1,0 +1,58 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Enigma I: The Codebook"
+author: "Hanqi, Hairil and Jonny"
+attribution: "Hanqi, Hairil and Jonny"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Cryptography
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  Everyone on campus has heard the rumour. Long ago, the Cyberfest **Signals Club** ran a secret game with real **Enigma** machines, the kind Germany used to protect its messages in the Second World War. Members split into stations across campus and sent each other coded messages, while a listening post tried to intercept them and read them.
+
+  Then the club shut down, and its last three messages were packed away unread.
+
+  This week, while clearing out the Cyberfest Museum storeroom, you find a dusty wooden box. Inside are an Enigma machine, the three messages and a few loose papers. Taped to the lid is a card: *"To whoever finds this: start at the top."*
+
+  The top message is dated **21 December**, and the codebook page for that week is still with it.
+
+  **Your mission:** set up an Enigma exactly as the codebook says for that day, and read the message.
+
+  **Flag format:** Enigma can only type A-Z, so operators used **X** as a space. Take the secret phrase from the message, join its words with underscores and put them in `CF26{}`. For example, `HELLOXWORLD` becomes `CF26{HELLO_WORLD}`
+
+  Author: Hanqi, Hairil and Jonny
+
+# Only for challenges with a server (web or nc). Comment out otherwise.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{WELCOME_TO_THE_CIPHER_ROOM}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "easy"
+
+files:
+  - dist/codebook_page.txt
+  - dist/intercept.txt
+
+hints:
+  - "You don't need a real machine. CyberChef (https://gchq.github.io/CyberChef/) is a free website with an **Enigma** operation: search for it, then drag it into the Recipe."
+  - "**Matching the sheet to CyberChef:** the rotor order reads left, middle, right. Ring settings are numbers on the sheet but letters in CyberChef (01 = A, 02 = B). The sheet's *start* is what CyberChef calls the *initial value*, one letter per rotor."
+  - "**If CyberChef misbehaves:** plugboard pairs need one space between them, capital letters, and no space at the end. If the operation turns pink and the output is the same as the input, you've switched on a breakpoint: click the red pause icon to turn it off."
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"

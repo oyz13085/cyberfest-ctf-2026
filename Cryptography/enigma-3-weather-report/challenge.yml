@@ -1,0 +1,60 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Enigma III: Weather Report"
+author: "Hanqi, Hairil and Jonny"
+attribution: "Hanqi, Hairil and Jonny"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Cryptography
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  The last message is at the very bottom of the box. The listening post never managed to read it. Someone has circled it in red pencil and written: *"Impossible?"*
+
+  It was intercepted at **06:00 on 30 December**, and nobody knew which station sent it. Half of that day's codebook page has been torn off. You still have the **rotor order** and **ring settings**, but the **plugboard** and the **start position** are gone. That leaves about 9,000,000,000,000,000,000 possible settings. A computer trying a billion every second would need almost 300 years.
+
+  Britain's codebreakers at Bletchley Park faced this same problem every morning. Their way in was a **crib**: a few words they already knew had to be somewhere in the message. They fed the crib to the **Bombe**, a machine designed by Alan Turing, and it did the searching for them. CyberChef has a Bombe too, and the museum has left you a **guide with a practice message**. Try the practice first.
+
+  **Your mission:** find your crib, run the Bombe and read the message nobody could.
+
+  **Flag format:** X is a space. Put the words of the secret phrase in `CF26{}`, joined with underscores.
+
+  Author: Hanqi, Hairil and Jonny
+
+# Only for challenges with a server (web or nc). Comment out otherwise.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{CRIBS_BEAT_THE_MACHINE}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "hard"
+
+files:
+  - dist/intercept.txt
+  - dist/torn_codebook_page.txt
+  - dist/old_weather_report.txt
+  - dist/bombe_guide.txt
+  - dist/bombe_practice.png
+
+hints:
+  - "**Placing the crib.** Your crib comes from the old weather report. The callsign is 3 to 6 letters, then an X, so `WEATHERREPORT` must start at offset 4, 5, 6 or 7. Write it under the secret message at each one. The last note in that file tells you how to rule offsets out."
+  - "**Running the Bombe.** Use the rotors and reflector from the torn page. For the crib, use 15 to 20 letters of the known format, starting at `WEATHERREPORT` and keeping the X's. Every other step is the same as in the practice message."
+  - "**Nonsense from the very first letter?** You probably typed the rotor stop as your start position. Turn its last letter back by your offset first, as in step 5 of the guide."
+  - "**Almost readable?** One cable is missing. Find a word you can guess and compare it letter by letter. If you see `SUNNT` where `SUNNY` should be, then T and Y are swapped, so add the pair `TY`. Skip words that are completely scrambled and look for a swap that happens more than once."
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"
