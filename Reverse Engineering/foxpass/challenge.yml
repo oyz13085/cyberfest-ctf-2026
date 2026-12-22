@@ -1,0 +1,46 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Foxpass"
+author: "MaxTheComputerFox"
+attribution: "MaxTheComputerFox"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Reverse Engineering
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  A local hacker from UM under the moniker of MaxTheComputerFox has given you a pretty
+  simple linux crackme challenge where you have to figure out the password to the program.
+  Think you got the skills needed to complete the challenge ;3c
+
+  Author: MaxTheComputerFox
+
+# Only for challenges with a server (web or nc). Make sure no other challenge uses the same port.
+# Comment out if the challenge has no server.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{D1d_y0u_us3_5tr1ngs_0r_a_d3comp1ler_b3_h0n3st}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "easy"
+
+# Files players download. Remove this section if there are none (e.g. a web-only challenge).
+files:
+  - dist/foxpass
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"
