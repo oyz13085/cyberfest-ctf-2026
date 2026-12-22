@@ -1,0 +1,13 @@
+{% extends "chirper/layout.html" %}
+{% from "macros.html" import avatar %}
+{% from "chirper/macros.html" import post_card %}
+{% block title %}Search Chirper{% endblock %}
+{% block content %}
+<h1 class="feed-title">{% if query %}Results for “{{ query }}”{% else %}Search Chirper{% endif %}</h1>
+{% if query and not users and not posts %}<p class="empty">No people or posts match. Try a single word.</p>{% endif %}
+{% if users %}<h2 class="feed-title">People</h2>
+{% for person in users %}<article class="post">{{ avatar(person) }}<div class="post-main"><p class="post-head"><a href="{{ url_for('chirper.profile', username=person.username) }}"><strong>{{ person.name }}</strong> <span>@{{ person.username }}</span></a></p><p class="post-text">{{ person.bio }}</p></div></article>{% endfor %}{% endif %}
+{% if posts %}<h2 class="feed-title">Posts</h2>
+{% if not posts_exact %}<p class="empty">No post has all of those words. These match some of them.</p>{% endif %}
+{% for post in posts %}{{ post_card(post) }}{% endfor %}{% endif %}
+{% endblock %}

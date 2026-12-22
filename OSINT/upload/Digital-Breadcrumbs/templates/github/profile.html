@@ -1,0 +1,10 @@
+{% extends "github/layout.html" %}
+{% from "macros.html" import avatar %}
+{% from "github/macros.html" import repo_row %}
+{% block title %}{{ user.username }} on GitHub (training copy){% endblock %}
+{% block content %}
+<div class="profile">
+  <aside>{{ avatar(user, "l") }}<h1>{{ user.name }}<span>{{ user.username }}</span></h1><p>{{ user.bio }}</p><p class="meta">Joined {{ user.joined|day }}</p></aside>
+  <section><h2>Repositories</h2><ul class="rows">{% for r in repos %}{{ repo_row(r) }}{% endfor %}</ul></section>
+</div>
+{% endblock %}

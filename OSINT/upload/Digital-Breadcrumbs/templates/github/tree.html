@@ -1,0 +1,26 @@
+{% extends "github/layout.html" %}
+{% from "github/macros.html" import crumbs, old_version %}
+{% block title %}{{ repo.owner }}/{{ repo.name }}{% endblock %}
+{% block content %}
+{{ old_version(repo, commit, ref) }}
+<div class="with-about">
+<div>
+  <div class="toolbar">{{ crumbs(repo, ref, path) }}<a class="button" href="{{ url_for('github.commits', owner=repo.owner, name=repo.name) }}">{{ repo.commits|length }} commit{{ "s" if repo.commits|length != 1 }}</a></div>
+  <div class="box">
+    <div class="box-head"><strong>{{ repo.owner }}</strong> <a href="{{ url_for('github.commit', owner=repo.owner, name=repo.name, ref=commit.short) }}">{{ commit.message }}</a> <time>{{ commit.date|day }}</time></div>
+    <table class="files"><caption class="hidden">Files</caption><tbody>
+    {% for entry in entries %}
+      <tr>
+        <th scope="row"><svg viewBox="0 0 16 16" aria-hidden="true">{% if entry.is_folder %}<path d="M1 3h5l1.500 2H15v9H1z" fill="#54aeff"/>{% else %}<path d="M3.500 1.500h6l3 3v10h-9z" fill="none" stroke="#59636e"/>{% endif %}</svg>
+        <a href="{{ url_for('github.tree' if entry.is_folder else 'github.blob', owner=repo.owner, name=repo.name, ref=ref, path=entry.path) }}">{{ entry.name }}</a></th>
+        <td><a href="{{ url_for('github.commit', owner=repo.owner, name=repo.name, ref=entry.commit.short) }}">{{ entry.commit.message }}</a></td>
+        <td><time>{{ entry.commit.date|day }}</time></td>
+      </tr>
+    {% endfor %}
+    </tbody></table>
+  </div>
+  {% if readme %}<div class="box"><div class="box-head"><strong>README.md</strong></div><div class="markdown">{{ readme }}</div></div>{% endif %}
+</div>
+<aside class="about"><h2>About</h2><p>{{ repo.description }}</p><p class="meta">{% for topic in repo.topics %}<span class="topic">{{ topic }}</span>{% endfor %}</p><p>{{ repo.stars }} stars</p></aside>
+</div>
+{% endblock %}

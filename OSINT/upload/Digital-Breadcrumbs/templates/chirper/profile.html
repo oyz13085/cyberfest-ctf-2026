@@ -1,0 +1,17 @@
+{% extends "chirper/layout.html" %}
+{% from "macros.html" import avatar %}
+{% from "chirper/macros.html" import post_card %}
+{% block title %}{{ user.name }} (@{{ user.username }}) on Chirper{% endblock %}
+{% block content %}
+<section class="profile">
+  <div class="banner"></div>
+  {{ avatar(user, "l") }}
+  <h1>{{ user.name }}</h1>
+  <p class="handle">@{{ user.username }}</p>
+  <p class="bio">{{ user.bio }}</p>
+  <p class="facts"><span>{{ user.location }}</span><span>Joined {{ user.joined|day }}</span></p>
+  <p class="facts"><span><strong>{{ user.following }}</strong> following</span><span><strong>{{ user.followers }}</strong> followers</span></p>
+</section>
+<h2 class="feed-title">Posts</h2>
+{% for post in posts %}{{ post_card(post, true) }}{% endfor %}
+{% endblock %}

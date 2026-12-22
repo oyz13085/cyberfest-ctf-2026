@@ -1,0 +1,61 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Where Is Din?"
+author: "Hanqi"
+attribution: "Hanqi"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: OSINT
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  Din is a first-year at UM. He takes the same bus and the same LRT home every single day, so how hard could it be?
+
+  Today he got on the wrong bus. Then he fell asleep. Then his phone died in the middle of a sentence, and dinner is getting cold.
+
+  All we have are his last messages. Follow his journey using public bus and train information, then work out three stations:
+
+  1. where the bus dropped him off
+
+  2. where he woke up
+
+  3. where he was when his phone died
+
+  Flag format: `CF26{first_second_third}`, all lowercase, words separated by underscores. Use the station names on the official rail map, without line names, station codes or sponsor names. For example, Taman Jaya, Gombak and Kajang would be `CF26{taman_jaya_gombak_kajang}`.
+
+  Din is made up. You don't need to contact anyone or go anywhere.
+
+  Author: Hanqi
+
+# Only for challenges with a server (web or nc). Comment out otherwise.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{phileo_damansara_merdeka_conlay}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "easy"
+
+files:
+  - dist/last_messages.png
+
+hints:
+  - "Search for the Klang Valley Integrated Transit Map and keep it open. For the bus, look up which routes serve Universiti Malaya and read their stop lists."
+  - "Two stations with different names can be joined by a walkway. The map shows them linked together."
+  - "The station at the Twin Towers is KLCC. Work out which way the train was going, then count from there."
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"

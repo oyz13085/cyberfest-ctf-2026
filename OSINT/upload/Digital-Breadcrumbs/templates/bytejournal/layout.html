@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "macros.html" import search_box, footer %}
+{% set site = "bytejournal" %}
+{% block body %}
+<header class="top"><a class="logo" href="{{ url_for('bytejournal.home') }}">ByteJournal</a>{{ search_box(url_for('bytejournal.search_page'), "Search articles and writers") }}</header>
+<main id="main">{% block content %}{% endblock %}</main>
+{{ footer() }}
+{% endblock %}

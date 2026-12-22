@@ -1,0 +1,7 @@
+{% extends "bytejournal/layout.html" %}
+{% from "bytejournal/macros.html" import masthead %}
+{% block title %}About {{ blog.title }}{% endblock %}
+{% block content %}
+{{ masthead(blog) }}
+<article class="prose"><h1>About the author</h1>{% for p in blog.about %}<p>{{ p }}</p>{% endfor %}<p class="by">Writing here since {{ blog.joined|day }}</p></article>
+{% endblock %}

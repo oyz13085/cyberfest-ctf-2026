@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import avatar, search_box, footer %}
+{% set site = "github" %}
+{% block body %}
+<header class="top">
+  <a class="logo" href="{{ url_for('github.home') }}">GitHub <span>training copy</span></a>
+  {{ search_box(url_for('github.search_page'), "Search repositories and users") }}
+</header>
+{% if repo is defined and repo.owner is defined %}
+<div class="repo-head">
+  <p class="repo-name"><a href="{{ url_for('github.profile', owner=repo.owner) }}">{{ repo.owner }}</a> / <a href="{{ url_for('github.repo', owner=repo.owner, name=repo.name) }}"><strong>{{ repo.name }}</strong></a> <span class="pill">Public</span></p>
+  <nav class="tabs" aria-label="Repository">
+    <a href="{{ url_for('github.repo', owner=repo.owner, name=repo.name) }}"{% if request.endpoint not in ("github.commits", "github.commit") %} aria-current="page"{% endif %}>Code</a>
+    <a href="{{ url_for('github.commits', owner=repo.owner, name=repo.name) }}"{% if request.endpoint in ("github.commits", "github.commit") %} aria-current="page"{% endif %}>Commits <span class="count">{{ repo.commits|length }}</span></a>
+  </nav>
+</div>
+{% endif %}
+<main id="main" class="wrap">{% block content %}{% endblock %}</main>
+{{ footer() }}
+{% endblock %}

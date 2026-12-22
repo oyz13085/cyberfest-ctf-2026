@@ -1,0 +1,168 @@
+{
+  "blogs": [
+    {
+      "username": "quiet_protocol",
+      "title": "Low Light Hours",
+      "tagline": "Slow notes on keeping things running",
+      "joined": "2025-02-09",
+      "avatar": {"kind": "lighthouse", "bg": "#23395b", "fg": "#ffd23f"},
+      "about": [
+        "I write about the people who keep things running and the notes they leave for each other. Lighthouse keepers, night operators, whoever had the desk before you.",
+        "For a few years I looked after the network at a volunteer festival. Before that, and since, I have mostly asked questions in public and tidied up the answers afterwards.",
+        "Everything here is typed on Marmalade, an elderly laptop held together by orange stickers.",
+        "Leave a light on."
+      ],
+      "articles": [
+        {
+          "slug": "the-last-label",
+          "title": "The last label",
+          "date": "2025-12-14",
+          "tags": ["handover", "endings"],
+          "summary": "What happened, for anyone who took the trouble to look.",
+          "sealed": true,
+          "body": [
+            "Nothing dramatic happened. I would like to get that out of the way first, because I hear there are theories.",
+            "I ran the network desk for four years and I loved it, and by the end of the last one I was tired in a way that sleep did not fix. So I finished the event, gave back my keys and stopped. I should have said goodbye. I am not good at goodbyes. I am good at notes.",
+            "So I left notes. The short ones went where everybody could see them. The scripts went into a box that remembers every version of itself. The questions stayed in the threads where people were kind enough to answer them. The long thoughts came here. Each place had a different name on the door, and all of them were me.",
+            "You can take a name off a door. It is much harder to take yourself out of the way you write, the things you mention twice, the laptop you will not replace. That is what a trace is.",
+            "When I packed the last backup I wrote one line on its label, for whoever came looking."
+          ],
+          "closing": [
+            "That is all there is to it. The desk is yours now, if you want it. The mug is too.",
+            "Leave a light on."
+          ]
+        },
+        {
+          "slug": "the-watch-changes-at-four",
+          "title": "The watch changes at four",
+          "date": "2025-09-21",
+          "tags": ["lighthouses", "logbooks", "on call"],
+          "summary": "Lighthouse logbooks again, and the most dangerous minute of the night.",
+          "body": [
+            "The riskiest moment in a lighthouse was not the storm. It was the change of watch, when one keeper believed the other had trimmed the lamp.",
+            "So the logbook had a rule. You did not go to bed until the next keeper had read your last entry aloud. It took a minute. It meant that two people, briefly, knew the same thing.",
+            "I have been on both ends of an on-call handover that skipped this step. The lamp went out both times."
+          ]
+        },
+        {
+          "slug": "a-handover-is-a-letter",
+          "title": "A handover is a letter",
+          "date": "2025-06-08",
+          "tags": ["handover", "writing"],
+          "summary": "Documentation is easier to write when you picture one person reading it.",
+          "body": [
+            "Most handover documents are written to nobody. You can tell, because nobody reads them.",
+            "I started writing mine to one imagined person: somebody capable, slightly worried, holding a cold coffee at seven in the morning. What do they need first? Not the history of the system. They need to know which cupboard is locked and who has the key.",
+            "Write to that person. They will exist sooner than you think."
+          ]
+        },
+        {
+          "slug": "what-lighthouse-keepers-wrote-down",
+          "title": "What lighthouse keepers wrote down",
+          "date": "2025-03-16",
+          "tags": ["lighthouses", "logbooks", "history"],
+          "summary": "A keeper's logbook is the best runbook I have ever read.",
+          "body": [
+            "Weather, oil used, lamp lit, lamp out. Page after page of it. A lighthouse keeper's logbook looks dull until you notice what it is for.",
+            "It is for the next keeper. Every line answers a question that somebody will ask at a bad moment. How much oil does a January night take? Has the lens stuck like this before?",
+            "I spent years looking after a network and kept worse notes than a person alone on a rock with a pencil. I am trying to do better."
+          ]
+        }
+      ]
+    },
+    {
+      "username": "harbour_weekends",
+      "title": "Harbour Weekends",
+      "tagline": "Short trips to places with boats",
+      "joined": "2023-04-30",
+      "avatar": {"kind": "boat", "bg": "#0b5c8a", "fg": "#ffffff"},
+      "about": [
+        "We are two sisters with a railcard and a shared fear of seagulls. We visit a harbour every month and tell you where to get lunch.",
+        "No sponsorships. The chips are our own."
+      ],
+      "articles": [
+        {
+          "slug": "five-lighthouses-worth-the-ferry",
+          "title": "Five lighthouses worth the ferry",
+          "date": "2025-07-12",
+          "tags": ["lighthouses", "day trips"],
+          "summary": "Ranked by view, stairs and distance to the nearest sandwich.",
+          "body": [
+            "We climbed five lighthouses in one summer so that you can climb only the good ones.",
+            "The best view belongs to the second one. The best sandwich belongs to the fourth. Do not attempt the third in sandals."
+          ]
+        },
+        {
+          "slug": "packing-for-a-wet-crossing",
+          "title": "Packing for a wet crossing",
+          "date": "2025-02-22",
+          "tags": ["packing", "ferries"],
+          "summary": "Two pairs of socks is not enough pairs of socks.",
+          "body": [
+            "Put everything in a plastic bag, then put that bag in another bag. Wear the coat you do not like.",
+            "Sit in the middle of the boat, low down, and look at the horizon. Eat the ginger biscuits before you need them."
+          ]
+        }
+      ]
+    },
+    {
+      "username": "paper_tape_pia",
+      "title": "Paper Tape",
+      "tagline": "Bookbinding, repairs and glue",
+      "joined": "2022-10-08",
+      "avatar": {"kind": "book", "bg": "#8f1839", "fg": "#ffe4c4"},
+      "about": [
+        "I mend books in a small studio above a bakery. Everything I own smells of bread and glue.",
+        "Commissions are closed until spring."
+      ],
+      "articles": [
+        {
+          "slug": "mending-a-logbook-with-a-broken-spine",
+          "title": "Mending a logbook with a broken spine",
+          "date": "2025-08-03",
+          "tags": ["repairs", "logbooks"],
+          "summary": "A haulage firm's mileage book, and why I kept the coffee rings.",
+          "body": [
+            "The logbook came from a haulage firm and had spent thirty years on a dashboard. The spine had gone completely.",
+            "I replaced the spine and left the coffee rings. They are part of the record."
+          ]
+        }
+      ]
+    },
+    {
+      "username": "slow_packets",
+      "title": "Slow Packets",
+      "tagline": "One person's home network, in detail",
+      "joined": "2024-01-21",
+      "avatar": {"kind": "graph", "bg": "#3f6212", "fg": "#e6ffb0"},
+      "about": [
+        "I measure things around the house that did not ask to be measured.",
+        "By day I teach maths. By night I graph the router."
+      ],
+      "articles": [
+        {
+          "slug": "i-timed-my-router-for-a-month",
+          "title": "I timed my router for a month",
+          "date": "2025-10-05",
+          "tags": ["networking", "graphs"],
+          "summary": "It is slowest at 7 pm, and so am I.",
+          "body": [
+            "Every minute for thirty days I asked my router how it was feeling. It is slowest at seven in the evening, when the whole street sits down to watch something.",
+            "I moved my backups to four in the morning. Nobody in the house has noticed, which is the highest praise a network can receive."
+          ]
+        },
+        {
+          "slug": "why-this-blog-has-no-comments",
+          "title": "Why this blog has no comments",
+          "date": "2024-11-17",
+          "tags": ["writing"],
+          "summary": "I teach teenagers. I have had enough feedback.",
+          "body": [
+            "I teach teenagers all day. I have received enough feedback.",
+            "If you spot a mistake in a graph, I will have found it by Thursday."
+          ]
+        }
+      ]
+    }
+  ]
+}

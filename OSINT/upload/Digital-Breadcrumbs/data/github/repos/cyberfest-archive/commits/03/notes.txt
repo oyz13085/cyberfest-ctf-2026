@@ -1,0 +1,16 @@
+NETWORK DESK NOTES
+
+East corridor
+  The switch overheats when the door is shut. Leave the door open.
+
+Spare laptop
+  There isn't one. There is Marmalade. She has orange stickers and a
+  loud fan. Be patient with her.
+
+Badge clocks
+  Off the network, every badge loses about four seconds a day. I rewrote
+  the code twice before I gave up and asked for help. Somebody who
+  repairs clocks for a living told me it was the crystal: our storeroom
+  is too cold. The door readers now correct each badge as it passes.
+  The full conversation is still up on the forum. Search for "badge
+  clocks". I started that thread, but under a different username.

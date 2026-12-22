@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import search_box, footer %}
+{% set site = "devtalk" %}
+{% block body %}
+<div class="frame">
+<header class="top">
+  <div><a class="logo" href="{{ url_for('devtalk.home') }}">DevTalk</a><p>Ask it here. Somebody has broken it before.</p></div>
+  {{ search_box(url_for('devtalk.search_page'), "Search the forum") }}
+</header>
+<nav class="menu" aria-label="Forum"><a href="{{ url_for('devtalk.home') }}">Threads</a><a href="{{ url_for('devtalk.members') }}">Members</a></nav>
+<main id="main">{% block content %}{% endblock %}</main>
+{{ footer() }}
+</div>
+{% endblock %}

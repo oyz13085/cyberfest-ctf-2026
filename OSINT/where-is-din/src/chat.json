@@ -1,0 +1,19 @@
+{
+  "contact": "Din",
+  "status": "last seen today at 17:48",
+  "messages": [
+    ["me",  "16:08", "Dinner at 7, don't be late. Where are you?"],
+    ["din", "16:10", "Just got on the bus outside the UM library (Perpustakaan UM). Home soon!"],
+    ["me",  "16:11", "The one to LRT Universiti, right? Two T buses stop there."],
+    ["din", "16:11", "Relax, I take it every day"],
+    ["din", "16:43", "OK so this is NOT LRT Universiti. We passed Eastin Hotel, then everybody got off at an MRT station."],
+    ["me",  "16:44", "DIN"],
+    ["din", "16:50", "It's fine, I have a plan. I'm on the train towards Kajang. I'll change at the station named after the art market, then take the LRT straight to Universiti."],
+    ["din", "17:09", "I fell asleep. Woke up exactly one stop too late."],
+    ["din", "17:18", "New plan. I walked through the linkway to the LRT station next door. One stop from here I can change to the line that goes to Universiti."],
+    ["din", "17:34", "Changed lines, got on, and the doors just opened at the Twin Towers. I'm going the WRONG WAY. Getting off at the next station."],
+    ["din", "17:45", "There's a walkway from here to an MRT station. Taking the MRT towards Putrajaya."],
+    ["din", "17:48", "Got off after two stops. Battery 1%. There's a big handicraft place near here. Come and get me, I'm at"],
+    ["me",  "17:49", "At WHERE??"]
+  ]
+}

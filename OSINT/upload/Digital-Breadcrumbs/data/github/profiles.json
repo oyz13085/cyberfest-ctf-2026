@@ -1,0 +1,14 @@
+[
+  {"username": "ghostbyte-labs", "name": "Ghost Byte", "joined": "2025-08-23",
+   "bio": "Old experiments, kept properly. Formerly of a network desk.",
+   "avatar": {"kind": "beam", "bg": "#23395b", "fg": "#ffd23f"}},
+  {"username": "byteghost-dev", "name": "byteghost", "joined": "2024-03-02",
+   "bio": "Pixel artist. I make small spooky games at weekend game jams.",
+   "avatar": {"kind": "pixelghost", "bg": "#5b21a6", "fg": "#ffffff"}},
+  {"username": "nightowl-ctf", "name": "Night Owl CTF", "joined": "2023-10-29",
+   "bio": "Four friends, one team, very little sleep. We post our writeups here.",
+   "avatar": {"kind": "owl", "bg": "#134e4a", "fg": "#ffd98a"}},
+  {"username": "tam-tinkers", "name": "Tam", "joined": "2022-01-08",
+   "bio": "Home lab bits and pieces.",
+   "avatar": {"kind": "cat", "bg": "#7a2382", "fg": "#ffd6f2"}}
+]

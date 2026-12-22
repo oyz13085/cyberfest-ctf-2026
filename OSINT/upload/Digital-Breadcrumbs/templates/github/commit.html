@@ -1,0 +1,10 @@
+{% extends "github/layout.html" %}
+{% block title %}{{ commit.message }} in {{ repo.owner }}/{{ repo.name }}{% endblock %}
+{% block content %}
+<div class="box commit-info"><h1>{{ commit.message }}</h1>{% if commit.body %}<p>{{ commit.body }}</p>{% endif %}
+<p class="meta">{{ repo.owner }} committed on {{ commit.date|day }}<span class="sha">{{ commit.short }}</span><a href="{{ url_for('github.tree', owner=repo.owner, name=repo.name, ref=commit.short) }}">Browse files</a></p></div>
+{% for path, lines in commit.diffs() %}
+<div class="box"><div class="box-head"><strong>{{ path }}</strong></div>
+<div class="code"><table><tbody>{% for kind, text in lines %}<tr class="{{ kind }}"><td class="line">{{ text }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endfor %}
+{% endblock %}

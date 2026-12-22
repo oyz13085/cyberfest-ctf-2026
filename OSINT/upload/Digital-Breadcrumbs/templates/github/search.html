@@ -1,0 +1,13 @@
+{% extends "github/layout.html" %}
+{% from "github/macros.html" import repo_row, user_row %}
+{% block title %}Search GitHub (training copy){% endblock %}
+{% block content %}
+<h1>{% if query %}Results for “{{ query }}”{% else %}Search{% endif %}</h1>
+{% if query and not repos and not users %}<p>No repositories or users match. Try fewer words, or <a href="{{ url_for('github.home') }}">browse everything</a>.</p>{% endif %}
+{% if repos %}<h2>Repositories</h2>
+{% if not exact %}<p>No repository matches every word. These match some of them.</p>{% endif %}
+<ul class="rows">{% for r in repos %}{{ repo_row(r) }}{% endfor %}</ul>{% endif %}
+{% if users %}<h2>Users</h2>
+{% if not users_exact %}<p>No user matches every word. These match some of them.</p>{% endif %}
+<ul class="rows">{% for u in users %}{{ user_row(u) }}{% endfor %}</ul>{% endif %}
+{% endblock %}

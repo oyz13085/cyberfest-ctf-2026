@@ -1,0 +1,58 @@
+:root { --ink: #1f2328; --soft: #59636e; --line: #d1d9e0; --head: #f6f8fa; --link: #0969da; }
+body { background: #fff; color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.avatar { border-radius: 50%; }
+.top { background: var(--head); display: flex; gap: 16px 24px; justify-content: space-between; align-items: center; padding: 14px 24px; }
+.logo { font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.logo span { font-weight: 400; font-size: 12px; margin-left: 6px; padding: 2px 8px; border-radius: 10px; background: #fff1c2; color: #6b4a00; }
+.search { flex: 0 1 380px; }
+.search input { border: 1px solid var(--line); border-radius: 6px 0 0 6px; padding: 5px 12px; background: #fff; }
+.search button, .button { border: 1px solid var(--line); background: var(--head); padding: 5px 12px; font-weight: 500; }
+.search button { border-radius: 0 6px 6px 0; border-left: 0; }
+.button { border-radius: 6px; color: var(--ink); white-space: nowrap; }
+.repo-head { background: var(--head); border-bottom: 1px solid var(--line); padding: 2px 24px 0; }
+.repo-name { font-size: 17px; }
+.pill { border: 1px solid var(--line); border-radius: 20px; padding: 0 8px; font-size: 12px; font-weight: 500; color: var(--soft); white-space: nowrap; }
+.tabs { display: flex; gap: 8px; margin-top: 10px; }
+.tabs a { padding: 8px 10px 10px; color: var(--ink); border-bottom: 2px solid transparent; } .tabs a:hover { text-decoration: none; background: #eaeef2; }
+.tabs [aria-current] { font-weight: 600; border-bottom-color: #fd8c73; }
+.count { background: #e2e6ea; border-radius: 20px; padding: 1px 7px; font-size: 12px; font-weight: 500; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
+.wrap > h1 { font-size: 24px; line-height: 1.3; font-weight: 600; } .wrap > h2 { font-size: 18px; margin-top: 28px; } .lead { color: var(--soft); }
+.rows { list-style: none; margin-top: 16px; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.rows h3 { font-size: 16px; font-weight: 400; } .user-row h3 a, .commits h3 a { font-weight: 600; } .user-row h3 span { color: var(--soft); }
+.user-row { display: flex; gap: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--soft); }
+.topic { background: #ddf4ff; color: var(--link); border-radius: 20px; padding: 2px 10px; font-weight: 500; }
+.with-about { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; }
+.about h2 { font-size: 16px; margin-bottom: 8px; } .about p { margin-bottom: 12px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.crumbs { font-size: 16px; }
+.notice { background: #fff8c5; border: 1px solid #d4a72c66; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; }
+.box { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+.box-head { background: var(--head); border-bottom: 1px solid var(--line); padding: 11px 16px; display: flex; flex-wrap: wrap; gap: 2px 10px; } .box-head a { color: var(--ink); } .box-head time { margin-left: auto; color: var(--soft); }
+.files { width: 100%; border-collapse: collapse; } .files tr + tr { border-top: 1px solid var(--line); }
+.files th, .files td { text-align: left; padding: 9px 16px; font-weight: 400; } .files th { white-space: nowrap; } .files th a { color: var(--ink); }
+.files svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 8px; }
+.files td, .files td a { color: var(--soft); } .files td:last-child { text-align: right; white-space: nowrap; }
+.markdown { padding: 24px 32px 32px; font-size: 16px; max-width: 900px; }
+.markdown > * + * { margin-top: 16px; } .markdown h1, .markdown h2 { border-bottom: 1px solid var(--line); padding-bottom: 6px; line-height: 1.25; } .markdown h1 { font-size: 2em; } .markdown h2 { font-size: 1.500em; margin-top: 24px; }
+.markdown ul { padding-left: 2em; } .markdown hr { border: 0; border-top: 3px solid var(--line); }
+.markdown code { background: #eff1f3; border-radius: 6px; padding: .2em .4em; font-size: 85%; }
+.markdown table { border-collapse: collapse; display: block; overflow-x: auto; } .markdown th, .markdown td { border: 1px solid var(--line); padding: 6px 13px; text-align: left; }
+.markdown code, .code, .sha { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+.code { overflow-x: auto; font-size: 12.500px; line-height: 20px; } .code table { border-collapse: collapse; min-width: 100%; }
+.line { white-space: pre-wrap; padding: 0 16px; } .num { width: 1%; min-width: 48px; padding: 0 10px; text-align: right; color: var(--soft); user-select: none; vertical-align: top; }
+.added { background: #dafbe1; } .removed { background: #ffebe9; } .hunk { background: #ddf4ff; color: var(--soft); }
+.commits > li { display: flex; justify-content: space-between; align-items: center; gap: 16px; } .commit-links { white-space: nowrap; } .commit-links a { margin-left: 12px; }
+.commit-info { padding: 16px; } .commit-info h1 { font-size: 18px; } .meta .sha { color: var(--ink); }
+.profile { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; }
+.profile aside .avatar { width: 200px; height: 200px; } .profile h1 { font-size: 24px; line-height: 1.25; margin: 14px 0 10px; } .profile h1 span { display: block; font-size: 20px; font-weight: 300; color: var(--soft); } .profile h2 { font-size: 16px; }
+.site-footer { text-align: center; color: var(--soft); font-size: 12px; padding: 24px 16px 40px; }
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; padding: 12px 16px; } .search { flex: 1 1 100%; } .repo-head { padding: 2px 16px 0; } .wrap { padding: 16px; }
+  .with-about, .profile { grid-template-columns: minmax(0, 1fr); } .with-about .about { order: -1; } .profile aside .avatar { width: 96px; height: 96px; }
+  .files td:nth-child(2) { display: none; } .markdown { padding: 16px; } .commits > li { display: block; } .commit-links { margin-top: 8px; } .commit-links a { margin: 0 12px 0 0; }
+}

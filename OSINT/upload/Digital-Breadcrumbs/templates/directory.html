@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set site = "directory" %}
+{% block title %}Digital Breadcrumbs, Cyberfest 2026{% endblock %}
+{% block body %}
+<main id="main" class="page">
+  <section class="intro">
+    <h1>Digital Breadcrumbs</h1>
+    <p>A Cyberfest volunteer known online as <strong>byte_ghost</strong> handed back their keys and vanished from the community. Their last post reads:</p>
+    <blockquote>Some things are never truly deleted. If you want to know what happened, follow the traces I left behind.</blockquote>
+    <p>Work out where else they have been, and find what they left for whoever came looking.</p>
+    <a class="start" href="{{ url_for('chirper.profile', username='byte_ghost') }}">Open byte_ghost on Chirper</a>
+  </section>
+  <section class="sites" aria-labelledby="sites-title">
+    <h2 id="sites-title">Site directory</h2>
+    <p>These are the only sites in this investigation. Each has its own search.</p>
+    <ul>
+      {% for entry in sites %}
+      <li><a href="{{ entry.url }}">{{ entry.name }}</a><span>{{ entry.description }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="sites" aria-labelledby="tips-title">
+    <h2 id="tips-title">New to this? Three tips</h2>
+    <ul class="tips">
+      <li>Read every post on a profile, not just the first one.</li>
+      <li>When a clue mentions an unusual name or topic, search for it on the next site.</li>
+      <li>The person uses a different username on each site. Look for the same job, laptop and sign-off.</li>
+    </ul>
+  </section>
+  <p class="small">All people, posts and organizations here are fictional. You never need to log in, guess a password or contact anyone.</p>
+</main>
+{% endblock %}

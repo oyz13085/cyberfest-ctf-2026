@@ -1,0 +1,18 @@
+# Render Blueprint. In Render: New > Blueprint > pick this repository.
+# Keep the repository PRIVATE: it contains SOLUTION.md.
+services:
+  - type: web
+    name: digital-breadcrumbs
+    runtime: docker
+    plan: free          # Sleeps after 15 idle minutes. Use starter for the event itself.
+    region: singapore   # Cannot be changed after creation.
+    healthCheckPath: /healthz
+    envVars:
+      - key: CTF_FLAG
+        sync: false     # Render asks for the flag, so it is never stored here.
+      - key: GITHUB_MODE
+        value: local
+      - key: REQUIRE_TRAIL_CHECK
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"

@@ -1,0 +1,69 @@
+{
+  "categories": [
+    {"key": "hardware", "name": "Hardware", "description": "Boards, badges and things that get warm"},
+    {"key": "networking", "name": "Networking", "description": "Cables, packets and blame"},
+    {"key": "scripting", "name": "Scripting", "description": "Small programs with large consequences"},
+    {"key": "off-topic", "name": "Off topic", "description": "Everything else"}
+  ],
+  "users": [
+    {"username": "archived_signal", "title": "Regular", "joined": "2021-03-14", "location": "Network desk",
+     "about": "Mostly networks, sometimes badges. I volunteer at a festival once a year and spend the other eleven months fixing what broke. My long posts live on my personal blog now, mostly about lighthouse logbooks.",
+     "signature": "Leave a light on.",
+     "avatar": {"kind": "lamp", "bg": "#23395b", "fg": "#ffd23f"}},
+    {"username": "kettle_logic", "title": "Veteran", "joined": "2018-11-02", "location": "Behind the counter",
+     "about": "I repair clocks for a living and computers against my will.",
+     "signature": "Have you tried winding it?",
+     "avatar": {"kind": "clock", "bg": "#7c4a1e", "fg": "#fff3d6"}},
+    {"username": "tick_tock_tam", "title": "Regular", "joined": "2022-08-19", "location": "Attic server room",
+     "about": "Home lab owner. One rack, two cats, no documentation.",
+     "signature": "Uptime is a state of mind.",
+     "avatar": {"kind": "cat", "bg": "#7a2382", "fg": "#ffd6f2"}},
+    {"username": "ghost_in_the_shellscript", "title": "Newcomer", "joined": "2024-05-06", "location": "/dev/null",
+     "about": "Learning Bash the hard way. Student, night shift baker.",
+     "signature": "set -e and hope",
+     "avatar": {"kind": "prompt", "bg": "#1e293b", "fg": "#8ff0a4"}}
+  ],
+  "threads": [
+    {"id": 318, "category": "hardware", "title": "Badge clocks losing four seconds a day", "views": 1482, "posts": [
+      {"user": "archived_signal", "at": "2022-10-06T21:14", "body": [
+        "I look after about 300 electronic badges for a volunteer-run festival. Once they are off the network, every one of them loses roughly four seconds a day. By the third day the check-in times are nonsense.",
+        "I have rewritten the timer code twice. Same four seconds. What am I missing?"]},
+      {"user": "kettle_logic", "at": "2022-10-06T22:02", "body": [
+        "You are missing the crystal. I repair clocks for a living and a steady loss is never the code. Cheap crystals run slow when they are cold. Is your storeroom cold?"]},
+      {"user": "archived_signal", "at": "2022-10-06T22:09", "body": [
+        "The storeroom is extremely cold."]},
+      {"user": "tick_tock_tam", "at": "2022-10-07T08:31", "body": [
+        "Could you just set the time again whenever someone walks through a door? You must have readers on the doors."]},
+      {"user": "archived_signal", "at": "2022-10-08T00:47", "body": [
+        "That works. Every door reader now corrects the badge as it passes. Two evenings of rewriting, and the answer was a cold cupboard.",
+        "Thank you both. I will write this up properly one day so the next person does not have to ask."]}
+    ]},
+    {"id": 342, "category": "off-topic", "title": "What do you name your machines?", "views": 2210, "posts": [
+      {"user": "tick_tock_tam", "at": "2023-05-11T19:20", "body": ["Mine are all named after cheeses. The backup server is Brie because it is soft and I worry about it."]},
+      {"user": "kettle_logic", "at": "2023-05-11T19:44", "body": ["Computer. The other one is called Other Computer."]},
+      {"user": "archived_signal", "at": "2023-05-12T07:05", "body": ["My laptop is Marmalade. She is old, and at this point mostly orange stickers."]}
+    ]},
+    {"id": 377, "category": "networking", "title": "Home server clock drifts after suspend", "views": 640, "posts": [
+      {"user": "tick_tock_tam", "at": "2024-02-18T13:37", "body": ["My home server wakes from suspend with its clock several minutes behind, then jumps forward and upsets every scheduled job. Any ideas?"]},
+      {"user": "kettle_logic", "at": "2024-02-18T14:10", "body": ["Your time service is stepping the clock instead of easing it. Restart the service on wake and let it settle before the jobs run."]},
+      {"user": "tick_tock_tam", "at": "2024-02-18T15:26", "body": ["Fixed. Brie is on time again."]}
+    ]},
+    {"id": 401, "category": "scripting", "title": "My cleanup script deletes its own log", "views": 903, "posts": [
+      {"user": "ghost_in_the_shellscript", "at": "2024-09-03T04:12", "body": ["I wrote a script that removes old files from a folder and writes what it did to a log. The log is in the same folder. You can see where this is going."]},
+      {"user": "kettle_logic", "at": "2024-09-03T08:50", "body": ["Put the log somewhere else."]},
+      {"user": "ghost_in_the_shellscript", "at": "2024-09-03T17:33", "body": ["That did fix it, yes."]}
+    ]},
+    {"id": 436, "category": "networking", "title": "Labelling 200 patch cables without losing the will to live", "views": 1175, "posts": [
+      {"user": "kettle_logic", "at": "2025-05-22T10:18", "body": ["The shop is moving and every cable has to come out and go back in. How do people label these so the labels survive?"]},
+      {"user": "tick_tock_tam", "at": "2025-05-22T11:01", "body": ["Same number on both ends, under clear heat shrink. Write the list down before you unplug anything, not after."]}
+    ]},
+    {"id": 459, "category": "off-topic", "title": "Where did all the long posts go?", "views": 388, "posts": [
+      {"user": "tick_tock_tam", "at": "2025-10-27T20:15", "body": ["This place used to be full of write-ups. Now it is mostly two-line replies, mine included. Did everyone stop writing?"]},
+      {"user": "ghost_in_the_shellscript", "at": "2025-10-27T23:40", "body": ["I read all the old ones when I joined. They are the reason I joined."]},
+      {"user": "archived_signal", "at": "2025-10-28T06:52", "body": [
+        "Still writing, just not here. I no longer post long updates on the forum. The longer versions are kept in my personal journal, a blog where an article can be as slow as it likes.",
+        "Lately it is mostly about lighthouse logbooks. That has more to do with running a network than you would think."]},
+      {"user": "kettle_logic", "at": "2025-10-28T09:03", "body": ["I have never written a long post and I am not starting now."]}
+    ]}
+  ]
+}
