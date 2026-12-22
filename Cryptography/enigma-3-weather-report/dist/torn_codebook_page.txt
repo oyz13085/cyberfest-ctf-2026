@@ -1,0 +1,11 @@
++------------------------------------------------------------------+
+|  CYBERFEST SIGNALS CLUB  -  ENIGMA I  -  KEY SHEET  -  DECEMBER  |
+|  Reflector (Umkehrwalze): B                                      |
+|  Ring settings: 01 = A, 02 = B ... 26 = Z                        |
++------+-------------+--------------+----------------------------
+| Day  | Rotor order | Ring setting | Plugboard (Stecker
+|      | (L   M   R) | (L  M  R)    |
++------+-------------+--------------+------\
+|  30  | IV  II  V   | 01 01 01     |  ##### \      (the rest of
++------+-------------+--------------+---\    \      the page is torn off)
+                                         \____\

@@ -1,0 +1,11 @@
+LISTENING POST FILE: WEATHER REPORT OF 23 DECEMBER, 06:00
+Decoded in full (we had the whole codebook page that day)
+---------------------------------------------------------
+FALCONXWEATHERREPORTXCYBERFESTXCAMPUSXSKYXCLEARXWINDXLIGHTXFROMXNORTHXRAINXNONEXEND
+
+Our notes:
+ - Every station sends a weather report at 06:00, in exactly this format:
+   <CALLSIGN> X WEATHERREPORT X CYBERFEST X CAMPUS X <the weather> ...
+ - Station callsigns are 3 to 6 letters long.
+ - Strange but true: in every message we have ever decoded, no letter was ever
+   encrypted as itself. An A never becomes an A, a B never becomes a B.

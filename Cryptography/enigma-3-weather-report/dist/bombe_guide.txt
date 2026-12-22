@@ -1,0 +1,80 @@
+THE BOMBE: A QUICK GUIDE
+Written by the Cyberfest Museum for its visitors
+======================================================================
+
+The Bombe helped Britain's codebreakers find Enigma settings. You can run
+one in CyberChef, a free website: https://gchq.github.io/CyberChef/
+
+Give it a secret message and some words you know are inside. It tries all
+17,576 rotor positions and shows the ones that could be right.
+
+WORDS TO KNOW
+  Crib       Words you already know are in the message. X is a space.
+  Offset     How many letters come before the crib. Start counting from 0.
+  Plugboard  Cables that swap two letters. AE means A and E are swapped.
+
+
+TRY IT FIRST: A PRACTICE MESSAGE
+======================================================================
+This one is not part of the case. It just teaches you the machine.
+The numbers below match the red circles in bombe_practice.png.
+
+  Secret message : VNVAS EAWLS DIQBW MIDXR HLHGU GPNKF GRHJV AEUBY YIEUO KQGZT TMUVU
+  Rotors         : I, II, III (left, middle, right)
+  Ring settings  : 01 01 01
+  Reflector      : B
+  What we know   : it starts with TOX, and then NEWXMEMBERSXTHISXIS
+
+
+PART A: RUN THE BOMBE
+----------------------------------------------------------------------
+Search for "Bombe" in Operations and drag it into Recipe. Paste the
+secret message into Input.
+
+(1) Rotors. Click the small arrow in each box and pick I, II and III.
+    The box then fills with a long row of letters. That is normal: it
+    is how the rotor is wired.
+(2) Reflector. Pick B the same way.
+(3) Crib. Type NEWXMEMBERSXTHISXIS in capitals, with no spaces.
+(4) Crib offset. Type 3, because three letters (TOX) come before it.
+
+If nothing happens, press BAKE!. You should get one row of answers.
+
+(5) Rotor stops says LVZ. That is where the rotors were when the CRIB
+    started. You need where they were when the MESSAGE started.
+    The right rotor turns once for every letter, so turn the last letter
+    back by your offset. Back 3 from Z:  Z > Y > X > W.
+    The message starts at LVW.
+    (If you go back past A, carry on from Z.)
+(6) Partial plugboard says BS AE DU HH II LL MM NT OW QQ RR XX.
+    HH means H has no cable, so leave it out. Keep only the pairs with
+    two different letters:  BS AE DU NT OW
+
+
+PART B: READ THE MESSAGE
+----------------------------------------------------------------------
+Remove the Bombe from Recipe, then drag in "Enigma". Keep the same Input.
+Pick the same rotors and reflector as before.
+
+(7) Ring settings are all A (01 = A, 02 = B, and so on).
+    The initial values are your start position: L, V, W.
+(8) Plugboard. Type the pairs with one space between them and no space
+    at the end.
+(9) Output. Join the groups and read each X as a space:
+    TO NEW MEMBERS THIS IS A PRACTICE MESSAGE WELL DONE END
+
+
+IF SOMETHING GOES WRONG
+======================================================================
+  "Invalid crib"
+      A crib letter is sitting above the same letter in the secret
+      message. Enigma never does that, so your offset is wrong.
+  "Crib is too long", or no answers at all
+      Use a shorter crib. 15 to 20 letters works well.
+  The box turns pink and the output is the same as the input
+      You switched on a breakpoint. Click the pause icon to turn it off.
+  "Plugboard must be..."
+      Check for small letters, a missing space, or a space at the end.
+  The message is almost readable, but some letters are wrong
+      The Bombe only finds cables for letters it has seen, so it can
+      miss one. You have to find the last cable yourself.
