@@ -1,9 +1,8 @@
 # FoxPass (Reverse Engineering) — Solution
 
-**Category:** 
-**Difficulty:** Easy / Medium / Hard
-**Author:**
-**Tester:**
+**Category:**  Reverse Engineering
+**Difficulty:** Easy
+**Author:** MaxTheComputerFox
 **Flag:** `CF26{D1d_y0u_us3_5tr1ngs_0r_a_d3comp1ler_b3_h0n3st}`
 
 > Committee only. Do not share this file with participants.
@@ -27,7 +26,6 @@ strings foxpass | grep CF26{
 
 ## Shortcut checks
 
-- [ ] `grep -r "CF26"` / `strings -a` on the dist files don't reveal the flag
 - [ ] No unintended shortcut (file sizes, dates, names, metadata, error messages)
 - [ ] `src/solve.py` solves it from `dist/` (or the live server) alone
 - [ ] Solved by someone other than the author

@@ -1,0 +1,49 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+# Keep the name short.
+name: "Foxy Secret Cypher"
+author: "MaxTheComputerFox"
+attribution: "MaxTheComputerFox"
+
+# Web Exploitation | Cryptography | Forensic | OSINT | Reverse Engineering | Binary Exploitation | Misc
+category: Reverse Engineering
+
+# Use <br> for a line break. One Enter does NOT start a new line on CTFd: leave a blank line instead.
+description: |-
+  A local hacker from UM under the moniker of MaxTheComputerFox has made a program
+  to scramble the messages they sent out to their fellow hackers. We were able to
+  get their encryption software but failed to get the decryption software. But
+  we do believe their encryption is very weak from the patterns that we have seen.
+  Can you reverse engineer their software to help us decrypt this message.bin file.
+
+  Author: MaxTheComputerFox
+
+# Only for challenges with a server (web or nc). Make sure no other challenge uses the same port.
+# Comment out if the challenge has no server.
+# connection_info: nc {ip_chall} {port}
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{th3_f0xy_cyph3r_r3s1st4nc3}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "medium"
+
+# Files players download. Remove this section if there are none (e.g. a web-only challenge).
+files:
+  - dist/encrypt
+  - dist/message.bin
+
+# Keep hidden until a few hours before the CTF starts, then change to visible.
+state: hidden
+
+version: "0.1"
