@@ -1,0 +1,20 @@
+OPERATOR 7 - PRIVATE NOTEBOOK
+---------------------------------------------------------------------------
+New rule: pick a "random" message key every day. Who can remember random letters?
+I made my own system. Nobody will ever notice.
+
+Messages I sent this week:
+   22 Dec   message key RTZ   sent: CYBERFESTSTATUSXGENERATORXCHECKEDXALLXGOOD...
+   23 Dec   message key FGH   sent: CYBERFESTSTATUSXNEWXBATTERIESXARRIVED...
+   24 Dec   message key CVB   sent: CYBERFESTSTATUSXRADIOXROOMXCLEANED...
+   25 Dec   message key TZU   sent: CYBERFESTSTATUSXVISITORSXFROMXMATHSXCLUB...
+   26 Dec   message key GHJ   sent: CYBERFESTSTATUSXPRINTERXOUTXOFXPAPER...
+   27 Dec   message key VBN   sent: CYBERFESTSTATUSXCOFFEEXMACHINEXBROKEN...
+
+I always start my reports the same way. It saves time.
+
+The keyboard on this machine is odd, so I drew it:
+
+    Q   W   E   R   T   Z   U   I   O
+      A   S   D   F   G   H   J   K
+    P   Y   X   C   V   B   N   M   L
