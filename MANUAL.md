@@ -80,8 +80,8 @@ To install or Sync up your challenges, simply run the script
 `find_directory_and_install_or_sync.sh` from the root of the git repo
 
 ```sh
-chmod +x .scripts/find_directory_and_install_or_sync.sh
-.scripts/find_directory_and_install_or_sync.sh
+chmod +x .script/find_directory_and_install_or_sync.sh
+.script/find_directory_and_install_or_sync.sh
 ```
 
 And with the format that we are using, for every challenge that requires
