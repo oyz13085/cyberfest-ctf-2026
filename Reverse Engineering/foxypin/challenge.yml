@@ -1,7 +1,7 @@
 # Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
 # Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
 # Keep the name short.
-name: "Foxy Secret Cypher"
+name: "Foxypin"
 author: "MaxTheComputerFox"
 attribution: "MaxTheComputerFox"
 
