@@ -1,0 +1,38 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+name: "The Mystery Script"
+author: "LOW GUAN HOONG"
+attribution: "LOW GUAN HOONG"
+
+category: Misc
+
+description: |-
+  We found this script on a compromised box. Figure out what it actually does.
+  Do not just run it blindly in production - read it first.
+
+  Author: LOW GUAN HOONG
+
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+
+flags:
+  - CF26{l0vv_gU4n_h00nG_0BfusC4tEd_malware}
+
+tags:
+  - "easy"
+
+files:
+  - dist/mystery.sh
+
+hints:
+  - "Treat the file as text. Do not execute unknown code to discover what it does."
+  - "Replace commands that execute decoded text with commands that only print it, then inspect each decoded layer."
+  - "At the centre, identify the cipher and use the displayed ciphertext, key, and IV to decrypt it."
+
+state: hidden
+
+version: "0.1"
