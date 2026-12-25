@@ -22,3 +22,16 @@ done.json
 done_install.json
 .env
 data/
+
+
+
+# Miscellaneous
+@'
+# Local writeups and organizer/solver materials
+Misc/nested_maths/*_writeup.md
+Misc/nested_maths/onion_maths_organiser/
+Misc/the_mystery_script/*_writeup.md
+Misc/the_mystery_script/solver.py
+Misc/the_mystery_script/make.py
+Misc/the_mystery_script/decode_script_organiser.zip
+'@ | Add-Content -Path .gitignore
