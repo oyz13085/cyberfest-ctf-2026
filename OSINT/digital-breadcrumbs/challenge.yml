@@ -1,0 +1,39 @@
+# Challenge config read by ctfcli (CTFd's command-line tool) to create or update the challenge on CTFd.
+# Spec: https://github.com/CTFd/ctfcli/blob/master/ctfcli/spec/challenge-example.yml
+name: "Digital Breadcrumbs"
+author: "Ming Ee"
+attribution: "Ming Ee"
+
+category: OSINT
+
+description: |-
+  For four years, a volunteer known online as byte_ghost kept the Cyberfest network running, then handed back their keys and went quiet. Their last post: "Some things are never truly deleted. If you want to know what happened, follow the traces I left behind."
+
+  Investigate byte_ghost's public footprint, work out which other accounts belong to the same person, follow the trail to its end, and recover the message they left.
+
+  Everyone in this story is fictional. Do not contact or investigate real people.
+
+  Author: Ming Ee
+
+  Start — username byte_ghost: <a href="http://{ip_chall}:8003/chirper/u/byte_ghost">http://{ip_chall}:8003/chirper/u/byte_ghost</a>
+
+connection_info: http://{ip_chall}:8003
+
+####### DON'T CHANGE (set for the whole event) #######
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 15
+    minimum: 100
+####### DON'T CHANGE #######
+
+flags:
+  - CF26{l34v3_4_l1ght_0n_f0r_th3_n3xt_0n3}
+
+# Difficulty tag: "easy", "medium" or "hard"
+tags:
+  - "medium"
+
+state: hidden
+version: "0.1"
