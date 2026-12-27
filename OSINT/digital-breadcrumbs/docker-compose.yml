@@ -3,7 +3,7 @@ services:
   digital-breadcrumbs:
     build: .
     ports:
-      - "${PORT:-8000}:8000"
+      - "${PORT:-8004}:8000"
     environment:
       CTF_FLAG: "${CTF_FLAG:?Set CTF_FLAG in .env}"
       GITHUB_MODE: "${GITHUB_MODE:-local}"

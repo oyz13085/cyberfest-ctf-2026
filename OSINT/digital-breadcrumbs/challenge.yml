@@ -17,7 +17,7 @@ description: |-
 
   Start — username byte_ghost: <a href="http://{ip_chall}:8003/chirper/u/byte_ghost">http://{ip_chall}:8003/chirper/u/byte_ghost</a>
 
-connection_info: http://{ip_chall}:8003
+connection_info: http://{ip_chall}:8004
 
 ####### DON'T CHANGE (set for the whole event) #######
 value: 500
